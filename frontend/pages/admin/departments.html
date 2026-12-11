@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Departments — CivicSense Admin</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#FBB040;text-transform:uppercase;">🛡️ Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="analytics.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg>All Complaints <span class="link-badge">186</span></a>
+    <a href="map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3"/></svg>Issue Map</a>
+    <p class="nav-section-label">Management</p>
+    <a href="employees.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Employees</a>
+    <a href="departments.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Departments</a>
+    <a href="citizens.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Citizens</a>
+    <p class="nav-section-label">Reports</p>
+    <a href="leaderboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3"/></svg>Leaderboard</a>
+    <a href="audit.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944"/></svg>Audit Logs</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);" id="sidebarAvatar">A</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Department Admin</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div><div class="dash-main"><header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><span class="current">Departments</span></nav>
+    <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Search..." id="adminSearch"></div>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" data-toggle="aUD" id="topbarAvatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">A</div>
+    <div class="dropdown-menu" id="aUD"><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">Department Management</h1><p class="page-subtitle">Manage city departments and SLA configuration</p></div><button class="btn btn-primary" onclick="CS.Modal.open('addDeptModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add Department</button></div>
+<div id="deptGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;"></div>
+</div></div>
+
+<div class="modal-overlay" id="addDeptModal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-header"><h4 class="modal-title">Add Department</h4><button class="modal-close" onclick="CS.Modal.close('addDeptModal')">✕</button></div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;"><div class="form-group"><label class="form-label">Name *</label><input type="text" class="form-control" placeholder="Roads Department"></div><div class="form-group"><label class="form-label">Code *</label><input type="text" class="form-control" placeholder="ROADS"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;"><div class="form-group"><label class="form-label">Head Name</label><input type="text" class="form-control" placeholder="Suresh Nair"></div><div class="form-group"><label class="form-label">SLA (hours) *</label><input type="number" class="form-control" value="72"></div></div>
+      <div class="form-group"><label class="form-label">Head Email</label><input type="email" class="form-control" placeholder="head@dept.gov.in"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="CS.Modal.close('addDeptModal')">Cancel</button><button class="btn btn-primary" onclick="CS.Toast.success('Added','Department added.');CS.Modal.close('addDeptModal')">Add Department</button></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('ADMIN');
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+const depts=[
+  {icon:'🚧',name:'Roads Department (HDMC)',code:'ROADS',color:'#EF4444',officers:18,resolved:124,rate:87,sla:72,head:'Suresh Nair'},
+  {icon:'🗑️',name:'Solid Waste Management',code:'SWM',color:'#10B981',officers:22,resolved:98,rate:82,sla:24,head:'Radha Krishnan'},
+  {icon:'💡',name:'Street Lighting (HESCOM)',code:'HESCOM',color:'#F59E0B',officers:15,resolved:76,rate:79,sla:48,head:'Kiran Rao'},
+  {icon:'💧',name:'Water Supply (HDMC Water Works)',code:'HDMC Water Works',color:'#3B82F6',officers:20,resolved:65,rate:75,sla:24,head:'Meena Devi'},
+  {icon:'🚰',name:'Drainage Department',code:'DRAINAGE',color:'#8B5CF6',officers:12,resolved:42,rate:68,sla:48,head:'Arun Kumar'},
+  {icon:'🏥',name:'Public Health',code:'HEALTH',color:'#EC4899',officers:10,resolved:38,rate:72,sla:24,head:'Dr. Sunita R.'},
+  {icon:'🌿',name:'Parks & Gardens',code:'PARKS',color:'#059669',officers:8,resolved:28,rate:85,sla:96,head:'Gopal Nair'},
+  {icon:'🏗️',name:'Public Works Dept',code:'PWD',color:'#6B7280',officers:6,resolved:22,rate:65,sla:120,head:'Venkatesha B.'},
+];
+document.getElementById('deptGrid').innerHTML=depts.map(d=>`
+  <div class="card dept-card" style="border-top:4px solid ${d.color};">
+    <div class="card-body" style="padding:18px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <div style="width:48px;height:48px;background:${d.color}20;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">${d.icon}</div>
+        <div style="flex:1;"><div style="font-size:.95rem;font-weight:700;">${d.name}</div><div style="font-size:.72rem;color:var(--text-muted);font-family:'Manrope',sans-serif;font-weight:600;">${d.code}</div></div>
+        <span class="badge badge-resolved" style="font-size:.62rem;">Active</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <div style="text-align:center;padding:6px;background:var(--bg-hover);border-radius:6px;"><div style="font-size:.95rem;font-weight:800;color:var(--blue-600);">${d.officers}</div><div style="font-size:.6rem;color:var(--text-muted);">Officers</div></div>
+        <div style="text-align:center;padding:6px;background:var(--bg-hover);border-radius:6px;"><div style="font-size:.95rem;font-weight:800;color:var(--success-500);">${d.resolved}</div><div style="font-size:.6rem;color:var(--text-muted);">Resolved</div></div>
+        <div style="text-align:center;padding:6px;background:var(--bg-hover);border-radius:6px;"><div style="font-size:.95rem;font-weight:800;color:${d.rate>=80?'var(--success-500)':'var(--amber-500)'};">${d.rate}%</div><div style="font-size:.6rem;color:var(--text-muted);">Rate</div></div>
+      </div>
+      <div style="display:flex;gap:6px;font-size:.72rem;color:var(--text-muted);margin-bottom:10px;"><span>SLA: <strong>${d.sla}h</strong></span><span style="color:var(--border);">·</span><span>Head: <strong>${d.head}</strong></span></div>
+      <div class="progress-bar" style="margin-bottom:10px;"><div class="progress-fill ${d.rate>=80?'green':'amber'}" style="width:${d.rate}%;"></div></div>
+      <div style="display:flex;gap:6px;"><button class="btn btn-ghost btn-xs" style="flex:1;justify-content:center;" onclick="CS.Toast.info('Edit','Opening editor')">✏️ Edit</button><button class="btn btn-ghost btn-xs" style="flex:1;justify-content:center;" onclick="CS.Toast.info('Stats','Opening stats')">📊 Stats</button></div>
+    </div>
+  </div>`).join('');
+</script></body></html>

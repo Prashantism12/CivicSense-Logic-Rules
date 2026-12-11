@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Citizens — CivicSense Admin</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#FBB040;text-transform:uppercase;">🛡️ Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="analytics.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg>All Complaints <span class="link-badge">186</span></a>
+    <a href="map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3"/></svg>Issue Map</a>
+    <p class="nav-section-label">Management</p>
+    <a href="employees.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Employees</a>
+    <a href="departments.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Departments</a>
+    <a href="citizens.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Citizens</a>
+    <p class="nav-section-label">Reports</p>
+    <a href="leaderboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3"/></svg>Leaderboard</a>
+    <a href="audit.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944"/></svg>Audit Logs</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);" id="sidebarAvatar">A</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Department Admin</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div><div class="dash-main"><header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><span class="current">Citizens</span></nav>
+    <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Search..." id="adminSearch"></div>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" data-toggle="aUD" id="topbarAvatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">A</div>
+    <div class="dropdown-menu" id="aUD"><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">Citizen Management</h1><p class="page-subtitle">All registered citizens</p></div><div style="display:flex;gap:8px;"><button class="btn btn-ghost btn-sm" onclick="CS.Toast.info('Export','Generating CSV...')">📊 Export</button><button class="btn btn-primary btn-sm" onclick="CS.Modal.open('broadcastModal')">📢 Broadcast</button></div></div>
+<div class="grid g-cols-4 g-gap-4" style="margin-bottom:20px;">
+  <div class="stat-card blue"><div class="stat-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></div><div class="stat-value" data-count="12431">0</div><div class="stat-label">Total Citizens</div></div>
+  <div class="stat-card green"><div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-value" data-count="9847">0</div><div class="stat-label">Active</div></div>
+  <div class="stat-card amber"><div class="stat-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg></div><div class="stat-value" data-count="48291">0</div><div class="stat-label">Total Reports</div></div>
+  <div class="stat-card"><div class="stat-icon" style="background:#EDE9FE;color:#7C3AED;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div><div class="stat-value" data-count="340">0</div><div class="stat-label">New This Month</div></div>
+</div>
+<div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+  <div class="search-wrap" style="flex:1;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Search by name, email..." style="width:100%;" oninput="searchCit(this.value)"></div>
+  <select class="form-control" style="width:auto;" onchange="filterCit('ward',this.value)"><option value="">All Wards</option><option>Vidyanagar</option><option>Keshwapur</option><option>Saptapur</option><option>Saidapur</option><option>Gopankoppa</option></select>
+  <select class="form-control" style="width:auto;" onchange="filterCit('status',this.value)"><option value="">All Status</option><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option><option value="LOCKED">Locked</option></select>
+</div>
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th><input type="checkbox"></th><th>Citizen</th><th>Email</th><th>Ward</th><th>Reports</th><th>Points</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="citBody"></tbody>
+</table></div>
+</div></div>
+
+<div class="modal-overlay" id="broadcastModal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header"><h4 class="modal-title">📢 Broadcast Message</h4><button class="modal-close" onclick="CS.Modal.close('broadcastModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Target</label><select class="form-control"><option>All Citizens</option><option>Active Citizens</option><option>Specific Ward</option></select></div>
+      <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Subject</label><input type="text" class="form-control" placeholder="Message subject..."></div>
+      <div class="form-group"><label class="form-label">Message *</label><textarea class="form-control" rows="4" placeholder="Your message..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="CS.Modal.close('broadcastModal')">Cancel</button><button class="btn btn-primary" onclick="CS.Toast.success('Sent','Broadcast sent to all citizens.');CS.Modal.close('broadcastModal')">Send</button></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('ADMIN');
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+const citizens=[
+  {id:1,init:'RK',name:'Rajesh Kumar',email:'rajesh@gmail.com',ward:'Vidyanagar',reports:12,pts:1240,joined:'05 Jan 2025',status:'ACTIVE',color:'#3B82F6'},
+  {id:2,init:'PK',name:'Priya Kumar',email:'priya.k@gmail.com',ward:'Keshwapur',reports:8,pts:890,joined:'12 Jan 2025',status:'ACTIVE',color:'#8B5CF6'},
+  {id:3,init:'AS',name:'Anand Sharma',email:'anand.s@gmail.com',ward:'Saidapur',reports:7,pts:720,joined:'18 Feb 2025',status:'ACTIVE',color:'#10B981'},
+  {id:4,init:'SN',name:'Sunita Nair',email:'sunita.n@gmail.com',ward:'Saptapur',reports:5,pts:610,joined:'02 Mar 2025',status:'ACTIVE',color:'#F59E0B'},
+  {id:5,init:'MR',name:'Mohan Reddy',email:'mohan.r@gmail.com',ward:'Gopankoppa',reports:4,pts:570,joined:'15 Mar 2025',status:'INACTIVE',color:'#EF4444'},
+  {id:6,init:'KP',name:'Kavitha Patel',email:'kavitha.p@gmail.com',ward:'Navalur',reports:6,pts:490,joined:'20 Mar 2025',status:'ACTIVE',color:'#EC4899'},
+  {id:7,init:'VK',name:'Vijay Kumar',email:'vijay.k@gmail.com',ward:'Anand Nagar',reports:3,pts:440,joined:'01 Apr 2025',status:'LOCKED',color:'#6B7280'},
+];
+function renderCitizens(data){
+  document.getElementById('citBody').innerHTML=data.map(c=>`
+    <tr data-status="${c.status}" data-ward="${c.ward}" data-text="${(c.name+c.email).toLowerCase()}">
+      <td><input type="checkbox"></td>
+      <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:30px;height:30px;border-radius:50%;background:${c.color};display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:white;flex-shrink:0;">${c.init}</div><div><div style="font-size:.85rem;font-weight:600;">${c.name}</div></div></div></td>
+      <td style="font-size:.8rem;color:var(--text-muted);">${c.email}</td>
+      <td style="font-size:.82rem;">📍 ${c.ward}</td>
+      <td style="text-align:center;font-size:.9rem;font-weight:700;color:var(--blue-600);">${c.reports}</td>
+      <td style="text-align:center;font-size:.9rem;font-weight:800;color:var(--amber-600);">${c.pts.toLocaleString()}</td>
+      <td style="font-size:.75rem;color:var(--text-muted);">${c.joined}</td>
+      <td><span class="badge ${c.status==='ACTIVE'?'badge-resolved':c.status==='LOCKED'?'badge-escalated':'badge-rejected'}" style="font-size:.62rem;">${c.status}</span></td>
+      <td><div class="action-btns"><button class="btn btn-ghost btn-xs" onclick="CS.Toast.info('View','Opening citizen profile')">👁</button><button class="btn btn-ghost btn-xs" onclick="CS.Toast.info('Toggle','Status toggled')">${c.status==='ACTIVE'?'⏸':'▶'}</button></div></td>
+    </tr>`).join('');
+}
+renderCitizens(citizens);
+function searchCit(q){const t=q.toLowerCase();document.querySelectorAll('#citBody tr').forEach(r=>{r.style.display=r.dataset.text?.includes(t)?'':'none'});}
+function filterCit(k,v){document.querySelectorAll('#citBody tr').forEach(r=>{r.style.display=!v||r.dataset[k]===v?'':'none'});}
+</script></body></html>

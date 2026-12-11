@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Notifications — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen Account</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Notifications</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" id="topbarAvatar" data-toggle="userDrop">U</div>
+    <div class="dropdown-menu" id="userDrop"><div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:.875rem;" id="topbarName">User</div><a href="profile.html" class="dropdown-item">👤 Profile</a><div class="dropdown-divider"></div><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">Notifications</h1><p class="page-subtitle">All updates about your complaints</p></div><button class="btn btn-ghost btn-sm" onclick="markAllRead()">✓ Mark All Read</button></div>
+<div class="filter-bar" style="margin-bottom:16px;"><button class="chip active" onclick="filterN('all',this)">All</button><button class="chip" onclick="filterN('unread',this)">🔵 Unread</button><button class="chip" onclick="filterN('resolved',this)">✅ Resolved</button><button class="chip" onclick="filterN('assigned',this)">🔧 Assigned</button><button class="chip" onclick="filterN('alert',this)">⚠️ Alerts</button></div>
+<div class="card" id="notifList"></div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});['sidebarName','topbarName'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')})
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active')})
+</script>
+<script>
+const notifs=[
+  {type:'resolved',icon:'✅',bg:'#D1FAE5',color:'#065F46',title:'CS-2025-1234 Resolved!',msg:'Pothole on 5th Main Road has been fixed. Please verify the resolution.',time:'2h ago',unread:true,link:'complaint-detail.html?id=CS-2025-1234&verify=1'},
+  {type:'assigned',icon:'🔧',bg:'#EFF6FF',color:'#1E40AF',title:'Officer Assigned',msg:'Suresh Reddy assigned to CS-2025-1198 (Garbage overflow).',time:'5h ago',unread:true,link:'complaint-detail.html?id=CS-2025-1198'},
+  {type:'alert',icon:'⚠️',bg:'#FEF3C7',color:'#92400E',title:'SLA Warning',msg:'CS-2025-1050 approaching deadline. Auto-escalates in 6 hours.',time:'1d ago',unread:true,link:'complaint-detail.html?id=CS-2025-1050'},
+  {type:'assigned',icon:'🏢',bg:'#EFF6FF',color:'#1E40AF',title:'Department Assigned',msg:'CS-2025-1290 assigned to HDMC Water Supply Department.',time:'2d ago',unread:true,link:'complaint-detail.html?id=CS-2025-1290'},
+  {type:'resolved',icon:'🎉',bg:'#D1FAE5',color:'#065F46',title:'CS-2025-0987 Closed',msg:'You verified the fix! Complaint officially closed. +5 civic points added!',time:'3d ago',unread:true,link:'complaint-detail.html?id=CS-2025-0987'},
+  {type:'assigned',icon:'📋',bg:'#EDE9FE',color:'#6D28D9',title:'Complaint Verified',msg:'Admin verified CS-2025-1301 and is assigning an officer.',time:'4d ago',unread:false,link:'complaint-detail.html?id=CS-2025-1301'},
+  {type:'alert',icon:'🏆',bg:'#FEF3C7',color:'#92400E',title:'New Achievement!',msg:"You've reached 200 civic points! Ranked #147 in Hubballi-Dharwad.",time:'5d ago',unread:false,link:'../public/leaderboard.html'},
+];
+function renderNotifs(list){
+  document.getElementById('notifList').innerHTML=list.length?list.map(n=>`
+    <a href="${n.link||'#'}" class="notif-item${n.unread?' unread':''}" data-type="${n.type}" style="text-decoration:none;display:flex;" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=n.unread?'var(--blue-50)':''">
+      <div class="notif-icon" style="background:${n.bg};color:${n.color};">${n.icon}</div>
+      <div style="flex:1;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div class="notif-title">${n.title}</div><div style="display:flex;align-items:center;gap:4px;"><span class="notif-time">${n.time}</span>${n.unread?'<div style="width:7px;height:7px;border-radius:50%;background:var(--blue-500);"></div>':''}</div></div><div style="font-size:.78rem;color:var(--text-secondary);">${n.msg}</div></div>
+    </a>`).join(''):'<div class="empty-state"><div class="empty-icon">🔔</div><div class="empty-title">No notifications</div></div>';
+}
+renderNotifs(notifs);
+function filterN(t,btn){document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderNotifs(t==='all'?notifs:t==='unread'?notifs.filter(n=>n.unread):notifs.filter(n=>n.type===t));}
+function markAllRead(){notifs.forEach(n=>n.unread=false);renderNotifs(notifs);CS.Toast.success('Done','All notifications marked as read.');}
+</script></body></html>

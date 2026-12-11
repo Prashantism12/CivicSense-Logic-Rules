@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Settings — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen Account</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Settings</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" id="topbarAvatar" data-toggle="userDrop">U</div>
+    <div class="dropdown-menu" id="userDrop"><div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:.875rem;" id="topbarName">User</div><a href="profile.html" class="dropdown-item">👤 Profile</a><div class="dropdown-divider"></div><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header"><h1 class="page-title">Settings</h1><p class="page-subtitle">Customize your CivicSense experience</p></div>
+<div style="max-width:640px;display:flex;flex-direction:column;gap:20px;">
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🎨 Appearance</h3></div>
+    <div class="card-body">
+      <div style="font-size:.875rem;font-weight:600;margin-bottom:10px;">Theme</div>
+      <div style="display:flex;gap:12px;margin-bottom:18px;">
+        <label style="flex:1;cursor:pointer;"><input type="radio" name="theme" value="light" style="display:none;" onchange="CS.Theme.apply('light')" checked>
+          <div id="themeLight" style="padding:12px;border:2px solid var(--blue-500);border-radius:var(--radius-lg);text-align:center;"><div style="height:48px;background:#fff;border-radius:8px;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:1.3rem;">☀️</div><span style="font-size:.8rem;font-weight:600;">Light</span></div>
+        </label>
+        <label style="flex:1;cursor:pointer;"><input type="radio" name="theme" value="dark" style="display:none;" onchange="CS.Theme.apply('dark')">
+          <div style="padding:12px;border:2px solid var(--border);border-radius:var(--radius-lg);text-align:center;"><div style="height:48px;background:#1C2333;border-radius:8px;border:1px solid #30363D;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:1.3rem;">🌙</div><span style="font-size:.8rem;font-weight:600;">Dark</span></div>
+        </label>
+      </div>
+      <div class="form-group"><label class="form-label">Language</label><select class="form-control" onchange="CS.Toast.info('Language','Changing language...')"><option value="en">🇬🇧 English</option><option value="kn">🇮🇳 ಕನ್ನಡ</option></select></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🔔 Notifications</h3></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:.875rem;font-weight:600;">📧 Email Notifications</div><div style="font-size:.78rem;color:var(--text-muted);">Status updates, OTP, resolved alerts</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');CS.Toast.info('Saved','Email notifications updated.');"></button></div>
+      <div style="height:1px;background:var(--border);"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:.875rem;font-weight:600;">📱 SMS Notifications</div><div style="font-size:.78rem;color:var(--text-muted);">Quick status updates</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');CS.Toast.info('Saved','SMS notifications updated.');"></button></div>
+      <div style="height:1px;background:var(--border);"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:.875rem;font-weight:600;">💬 WhatsApp</div><div style="font-size:.78rem;color:var(--text-muted);">Rich messages with images</div></div><button class="toggle-sw on" onclick="this.classList.toggle('on');CS.Toast.info('Saved','WhatsApp notifications updated.');"></button></div>
+    </div>
+  </div>
+  <div class="card" style="border-color:var(--danger-100);"><div class="card-header" style="background:var(--danger-100);"><h3 style="font-size:1rem;font-weight:700;color:var(--danger-700);">⚠️ Danger Zone</h3></div>
+    <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;">
+      <div><div style="font-size:.875rem;font-weight:600;">Delete Account</div><div style="font-size:.78rem;color:var(--text-muted);">Permanently delete all your data</div></div>
+      <button class="btn btn-danger btn-sm" onclick="CS.confirm({title:'Delete Account',message:'This permanently deletes all your complaints, points, and data.',type:'danger',confirmText:'Delete',onConfirm:()=>CS.Toast.error('Requested','Account deletion requested.')})">Delete Account</button>
+    </div>
+  </div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});['sidebarName','topbarName'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')})
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active')})
+</script>
+</body></html>

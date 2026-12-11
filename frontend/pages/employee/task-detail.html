@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Task Detail — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#6EE7B7;text-transform:uppercase;">🔧 Field Officer</div></div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="tasks.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2"/><rect x="7" y="3" width="10" height="4" rx="1"/></svg>My Tasks <span class="link-badge">4</span></a>
+    <a href="../public/map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618z"/></svg>Live Map</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#10B981,#059669);" id="sidebarAvatar">E</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Officer</div><div class="sidebar-user-role">Field Officer</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Task Detail</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="user-avatar" id="topbarAvatar">E</div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center" style="margin-bottom:20px;">
+  <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-family:'Manrope',sans-serif;font-size:.82rem;font-weight:700;color:var(--blue-600);">CS-2025-1301</span><span class="badge badge-assigned">ASSIGNED</span><span class="priority-badge high">HIGH</span></div><h1 class="page-title" style="font-size:1.3rem;">Large pothole causing accidents on 5th Main Road</h1><div style="font-size:.82rem;color:var(--text-muted);">📍 Vidyanagar, Ward 76</div></div>
+  <div style="display:flex;gap:10px;"><button class="btn btn-primary" onclick="openNav()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Navigate</button><button class="btn btn-amber" onclick="CS.Modal.open('resolveModal')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Submit Resolution</button></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 320px;gap:20px;">
+<div style="display:flex;flex-direction:column;gap:18px;">
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Complaint Details</h3></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+        <div><div style="font-size:.7rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin-bottom:3px;">Category</div><span class="cat-chip cat-road">Road Damage</span></div>
+        <div><div style="font-size:.7rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin-bottom:3px;">Assigned On</div><div style="font-size:.875rem;">14 Jun 2025, 12:00 PM</div></div>
+        <div><div style="font-size:.7rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin-bottom:3px;">SLA Deadline</div><div style="font-size:.875rem;color:var(--amber-600);font-weight:600;">17 Jun 2025, 10:30 AM</div></div>
+        <div><div style="font-size:.7rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin-bottom:3px;">Supporters</div><div style="font-size:.875rem;">👥 3 citizens</div></div>
+      </div>
+      <div><div style="font-size:.7rem;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Description</div><p style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;">Large pothole approximately 2 feet wide and 6 inches deep on 5th Main Road near HDFC Bank. Multiple bikes have been damaged. Very dangerous especially at night.</p></div>
+      <div style="margin-top:12px;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:var(--radius-md);padding:12px;"><div style="font-size:.72rem;font-weight:700;color:var(--amber-600);margin-bottom:3px;">Admin Notes</div><p style="font-size:.82rem;color:var(--gray-700);">Priority repair needed. Use cold mix asphalt for temporary fix. Schedule permanent repair by Friday.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Evidence Photos</h3></div>
+    <div class="card-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"><div style="aspect-ratio:4/3;background:linear-gradient(135deg,#1E3A5F,#2D5A8E);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🚧</div><div style="aspect-ratio:4/3;background:linear-gradient(135deg,#2D1B1B,#5A2020);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2.5rem;">📍</div><div style="aspect-ratio:4/3;background:var(--bg-hover);border-radius:var(--radius-lg);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;color:var(--text-muted);" onclick="CS.Modal.open('resolveModal')">+</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header flex justify-between items-center"><h3 style="font-size:1rem;font-weight:700;">Location</h3><button class="btn btn-primary btn-sm" onclick="openNav()">🗺 Open in Maps</button></div>
+    <div id="taskMap" style="height:220px;border-radius:0 0 var(--radius-xl) var(--radius-xl);"></div>
+  </div>
+  <div class="card">
+    <div class="card-header flex justify-between items-center"><h3 style="font-size:1rem;font-weight:700;">Progress Log</h3><button class="btn btn-ghost btn-sm" onclick="CS.Modal.open('updateModal')">+ Add Update</button></div>
+    <div class="card-body" style="padding:16px;"><div class="timeline">
+      <div class="tl-item done"><div class="tl-dot">✓</div><div><div class="tl-title">Task Assigned</div><div class="tl-time">14 Jun 2025, 12:00 PM</div></div></div>
+      <div class="tl-item active"><div class="tl-dot">●</div><div><div class="tl-title">Work Started</div><div class="tl-time">15 Jun 2025, 9:00 AM</div><div class="tl-desc">Cold mix asphalt procured. Starting filling.</div></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-title" style="color:var(--text-muted);">Resolution Pending</div></div></div>
+    </div></div>
+  </div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="card" style="background:linear-gradient(135deg,var(--amber-500),var(--amber-600));border:none;">
+    <div class="card-body" style="padding:18px;text-align:center;color:white;">
+      <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:4px;">SLA Remaining</div>
+      <div id="slaTimer" style="font-size:2.2rem;font-weight:900;font-family:'Manrope',sans-serif;">05:42:18</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.6);margin-top:4px;">Deadline: 17 Jun, 10:30 AM</div>
+      <div class="progress-bar" style="margin-top:12px;background:rgba(255,255,255,.2);height:5px;"><div style="height:100%;width:72%;background:white;border-radius:99px;"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h4 style="font-size:.875rem;font-weight:700;">Quick Actions</h4></div>
+    <div class="card-body" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary w-full" style="justify-content:center;" onclick="markStarted()">▶ Mark as Started</button>
+      <button class="btn btn-success w-full" style="justify-content:center;" onclick="CS.Modal.open('resolveModal')">✓ Submit Resolution</button>
+      <button class="btn btn-ghost w-full" style="justify-content:center;" onclick="CS.Modal.open('updateModal')">📝 Add Progress Note</button>
+      <button class="btn btn-ghost w-full" style="justify-content:center;" onclick="openNav()">🗺 Open Navigation</button>
+      <button class="btn btn-ghost w-full" style="justify-content:center;color:var(--danger-500);" onclick="escalate()">⚠️ Request Escalation</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h4 style="font-size:.875rem;font-weight:700;">Reported By</h4></div>
+    <div class="card-body" style="padding:14px;"><div style="display:flex;align-items:center;gap:10px;"><div class="s-avatar" style="background:var(--blue-200);color:var(--blue-800);width:36px;height:36px;font-size:.875rem;">RK</div><div><div style="font-size:.875rem;font-weight:600;">Rajesh Kumar</div><div style="font-size:.72rem;color:var(--text-muted);">Ward: Vidyanagar · 3 supporters</div></div></div></div>
+  </div>
+</div>
+</div>
+</div></div>
+
+<!-- Resolve Modal -->
+<div class="modal-overlay" id="resolveModal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header"><h4 class="modal-title">✅ Submit Resolution</h4><button class="modal-close" onclick="CS.Modal.close('resolveModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="alert alert-warning" style="margin-bottom:14px;"><span>📋</span><span>Only submit when the issue is fully resolved.</span></div>
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Resolution Notes *</label><textarea id="resNotes" class="form-control" rows="4" placeholder="What was done? Materials used, hours, team size..."></textarea></div>
+      <div class="form-group"><label class="form-label">After Photo *</label>
+        <div class="upload-zone" style="padding:24px;" onclick="document.getElementById('afterImg').click()">
+          <input type="file" id="afterImg" accept="image/*" style="display:none;" onchange="previewAfter(this)">
+          <img id="afterPreview" style="display:none;max-height:120px;border-radius:8px;width:100%;object-fit:cover;">
+          <div id="afterPH"><div class="upload-icon">📷</div><div class="upload-text"><strong>Upload after-fix photo</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="CS.Modal.close('resolveModal')">Cancel</button><button class="btn btn-success" id="submitResBtn" onclick="submitResolution()">Submit Resolution</button></div>
+  </div>
+</div>
+
+<!-- Update Modal -->
+<div class="modal-overlay" id="updateModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header"><h4 class="modal-title">📝 Add Progress Note</h4><button class="modal-close" onclick="CS.Modal.close('updateModal')">✕</button></div>
+    <div class="modal-body"><textarea class="form-control" rows="4" id="progressNote" placeholder="Describe progress..."></textarea></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="CS.Modal.close('updateModal')">Cancel</button><button class="btn btn-primary" onclick="addNote()">Add Note</button></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('EMPLOYEE');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||'Officer';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});const sn=document.getElementById('sidebarName');if(sn)sn.textContent=n;}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+window.addEventListener('load',()=>{
+  const map=L.map('taskMap').setView([15.41,77.6412],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(map);
+  const icon=L.divIcon({html:'<div style="width:22px;height:22px;background:#EF4444;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,.3);"></div>',iconSize:[22,22],iconAnchor:[11,11],className:''});
+  L.marker([15.41,77.6412],{icon}).addTo(map).bindPopup('Issue Location').openPopup();
+});
+let t=20538;
+setInterval(()=>{if(t<=0)return;t--;const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;document.getElementById('slaTimer').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(t<3600)document.getElementById('slaTimer').style.color='#FEE2E2';},1000);
+function openNav(){window.open('https://www.google.com/maps/dir/?api=1&destination=15.41,77.6412&travelmode=driving','_blank');}
+function markStarted(){CS.Toast.success('Started','Task marked In Progress. Citizen notified.');}
+function escalate(){CS.confirm({title:'Request Escalation',message:'Request admin help for this task?',type:'warning',confirmText:'Request Help',onConfirm:()=>CS.Toast.info('Escalated','Admin notified. You will be contacted shortly.')});}
+function previewAfter(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{document.getElementById('afterPreview').src=e.target.result;document.getElementById('afterPreview').style.display='block';document.getElementById('afterPH').style.display='none';};r.readAsDataURL(f);}
+async function submitResolution(){const notes=document.getElementById('resNotes').value.trim();if(!notes)return CS.Toast.error('Required','Add resolution notes.');const btn=document.getElementById('submitResBtn');CS.setLoading(btn,true);await new Promise(r=>setTimeout(r,1200));CS.Modal.close('resolveModal');CS.Toast.success('Submitted! 🎉','Resolution sent for citizen verification.');CS.setLoading(btn,false);}
+function addNote(){const n=document.getElementById('progressNote').value.trim();if(!n)return CS.Toast.error('Empty','Write a note.');CS.Modal.close('updateModal');CS.Toast.success('Note Added','Progress logged.');}
+</script></body></html>

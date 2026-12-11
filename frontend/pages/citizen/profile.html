@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Profile — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen Account</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">My Profile</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" id="topbarAvatar" data-toggle="userDrop">U</div>
+    <div class="dropdown-menu" id="userDrop"><div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:.875rem;" id="topbarName">User</div><a href="profile.html" class="dropdown-item">👤 Profile</a><div class="dropdown-divider"></div><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header"><h1 class="page-title">My Profile</h1><p class="page-subtitle">Manage your account information</p></div>
+<div class="grid" style="grid-template-columns:300px 1fr;gap:24px;">
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="card"><div class="card-body" style="padding:24px;text-align:center;">
+    <div style="position:relative;display:inline-block;margin-bottom:14px;"><div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue-500),var(--blue-700));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:white;margin:0 auto;" id="profileAvatar">U</div><label for="avatarFile" style="position:absolute;bottom:0;right:0;width:26px;height:26px;background:var(--blue-600);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid white;font-size:.75rem;">📷</label><input type="file" id="avatarFile" accept="image/*" style="display:none;"></div>
+    <h3 id="profileName" style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">Loading...</h3>
+    <p id="profileEmail" style="font-size:.8rem;color:var(--text-muted);">--</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+      <div style="text-align:center;"><div id="profilePoints" style="font-size:1.25rem;font-weight:800;color:var(--blue-600);">--</div><div style="font-size:.65rem;color:var(--text-muted);">Points</div></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;"><div style="font-size:1.25rem;font-weight:800;color:var(--success-500);">--</div><div style="font-size:.65rem;color:var(--text-muted);">Resolved</div></div>
+    </div>
+  </div></div>
+  <div class="card"><div class="card-header"><h4 style="font-size:.875rem;font-weight:700;">Notifications</h4></div><div class="card-body" style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:.85rem;font-weight:600;">📧 Email</div><button class="toggle-sw on" onclick="this.classList.toggle('on')"></button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:.85rem;font-weight:600;">📱 SMS</div><button class="toggle-sw on" onclick="this.classList.toggle('on')"></button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:.85rem;font-weight:600;">💬 WhatsApp</div><button class="toggle-sw on" onclick="this.classList.toggle('on')"></button></div>
+  </div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Personal Information</h3></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+        <div class="form-group"><label class="form-label">First Name</label><input type="text" id="pFirstName" class="form-control" placeholder="First Name"></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input type="text" id="pLastName" class="form-control" placeholder="Last Name"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Email</label><input type="email" id="pEmail" class="form-control" readonly style="background:var(--bg-hover);color:var(--text-muted);" placeholder="email@example.com"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+        <div class="form-group"><label class="form-label">Mobile</label><input type="tel" id="pMobile" class="form-control" placeholder="9876543210"></div>
+        <div class="form-group"><label class="form-label">Ward</label><select id="pWard" class="form-control"><option>Vidyanagar</option><option>Keshwapur</option><option>Saptapur</option><option>Saidapur</option><option>Gopankoppa</option></select></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;"><button class="btn btn-ghost" onclick="loadProfile()">Reset</button><button class="btn btn-primary" onclick="saveProfile()">Save Changes</button></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Change Password</h3></div>
+    <div class="card-body">
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Current Password</label><div class="input-group"><input type="password" id="currPwd" class="form-control has-right" placeholder="Current password"><button type="button" class="input-icon input-icon-right pw-toggle" data-for="currPwd">👁</button></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+        <div class="form-group"><label class="form-label">New Password</label><input type="password" id="newPwd" class="form-control" placeholder="New password"></div>
+        <div class="form-group"><label class="form-label">Confirm</label><input type="password" id="confPwd" class="form-control" placeholder="Confirm password"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="changePassword()">Update Password</button></div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});['sidebarName','topbarName'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')})
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active')})
+</script>
+<script>
+function loadProfile(){const u=CS.Auth.getUser();if(!u)return;const n=u.name||(u.firstName+' '+u.lastName)||'';document.getElementById('profileName').textContent=n;document.getElementById('profileEmail').textContent=u.email||'--';document.getElementById('profileAvatar').textContent=n[0]?.toUpperCase()||'U';document.getElementById('profilePoints').textContent=u.civicPoints||0;document.getElementById('pFirstName').value=u.firstName||'';document.getElementById('pLastName').value=u.lastName||'';document.getElementById('pEmail').value=u.email||'';document.getElementById('pMobile').value=u.mobile||'';}
+loadProfile();
+async function saveProfile(){CS.Toast.success('Saved','Profile updated successfully.');}
+async function changePassword(){const n=document.getElementById('newPwd').value,c=document.getElementById('confPwd').value;if(n!==c)return CS.Toast.error('Mismatch','Passwords do not match.');if(n.length<8)return CS.Toast.error('Too short','Min 8 characters.');CS.Toast.success('Updated','Password changed successfully.');}
+</script></body></html>

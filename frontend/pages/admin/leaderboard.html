@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Leaderboard — CivicSense Admin</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><link rel="icon" href="../../static/images/logo.svg"></head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#FBB040;text-transform:uppercase;">🛡️ Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="analytics.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg>All Complaints</a>
+    <a href="map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3"/></svg>Issue Map</a>
+    <p class="nav-section-label">Management</p>
+    <a href="employees.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Employees</a>
+    <a href="departments.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Departments</a>
+    <a href="citizens.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Citizens</a>
+    <p class="nav-section-label">Reports</p>
+    <a href="leaderboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3"/></svg>Leaderboard</a>
+    <a href="audit.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944"/></svg>Audit Logs</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);" id="sidebarAvatar">A</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Department Admin</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div><div class="dash-main"><header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><span class="current">Leaderboard</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" data-toggle="aUD" id="topbarAvatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">A</div>
+    <div class="dropdown-menu" id="aUD"><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">🏆 Performance Leaderboard</h1><p class="page-subtitle">Rankings for departments, employees, and citizens</p></div><select class="form-control" style="width:auto;" onchange="CS.Toast.info('Refreshed','Updated for '+this.options[this.selectedIndex].text)"><option>Last 30 days</option><option>Last quarter</option><option>This year</option></select></div>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:22px;margin-bottom:24px;">
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🏢 Top Departments</h3></div><div class="card-body" style="padding:14px;" id="deptLb"></div></div>
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🔧 Top Officers</h3></div><div class="card-body" style="padding:14px;" id="empLb"></div></div>
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">👤 Top Citizens</h3></div><div class="card-body" style="padding:14px;" id="czLb"></div></div>
+</div>
+<div class="grid g-cols-2 g-gap-5">
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Department Performance Radar</h3></div><div class="card-body"><canvas id="radarChart" height="250"></canvas></div></div>
+  <div class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Officer Performance Distribution</h3></div><div class="card-body"><canvas id="distChart" height="250"></canvas></div></div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('ADMIN');
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+function lbHtml(data,fields){return data.map((d,i)=>`<div class="performance-item"><div class="perf-rank ${['gold','silver','bronze'][i]||''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>${fields.map(f=>typeof f==='function'?f(d):`<div style="flex:1;min-width:0;font-size:.82rem;">${d[f]}</div>`).join('')}</div>`).join('');}
+document.getElementById('deptLb').innerHTML=lbHtml([
+  {n:'Roads (HDMC)',v:'87%',color:'#EF4444',icon:'🚧'},{n:'Parks & Gardens',v:'85%',color:'#059669',icon:'🌿'},{n:'SWM',v:'82%',color:'#10B981',icon:'🗑️'},{n:'HESCOM',v:'79%',color:'#F59E0B',icon:'💡'},{n:'HDMC Water Works',v:'75%',color:'#3B82F6',icon:'💧'},{n:'Health',v:'72%',color:'#EC4899',icon:'🏥'},{n:'Drainage',v:'68%',color:'#8B5CF6',icon:'🚰'},{n:'PWD',v:'65%',color:'#6B7280',icon:'🏗️'},
+],[(d)=>`<span style="font-size:1rem;margin-right:6px;">${d.icon}</span>`,(d)=>`<div style="flex:1;font-size:.8rem;font-weight:600;">${d.n}</div>`,(d)=>`<div style="font-size:.9rem;font-weight:800;color:${parseFloat(d.v)>=80?'var(--success-500)':'var(--amber-500)'};">${d.v}</div>`]);
+document.getElementById('empLb').innerHTML=lbHtml([
+  {init:'SR',n:'Suresh Reddy',d:'Roads',v:'4.9★',color:'#EF4444'},{init:'KT',n:'Kiran Teja',d:'HESCOM',v:'4.8★',color:'#F59E0B'},{init:'RB',n:'Ravi Bhat',d:'Drainage',v:'4.7★',color:'#8B5CF6'},{init:'LN',n:'Lakshmi Nair',d:'SWM',v:'4.6★',color:'#10B981'},{init:'AM',n:'Anand Mohan',d:'HDMC Water Works',v:'4.5★',color:'#0EA5E9'},
+],[(d)=>`<div style="width:28px;height:28px;border-radius:50%;background:${d.color};display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;flex-shrink:0;margin-right:8px;">${d.init}</div>`,(d)=>`<div style="flex:1;min-width:0;"><div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.n}</div><div style="font-size:.68rem;color:var(--text-muted);">${d.d}</div></div>`,(d)=>`<div style="font-size:.9rem;font-weight:800;color:var(--amber-500);">${d.v}</div>`]);
+document.getElementById('czLb').innerHTML=lbHtml([
+  {init:'RK',n:'Rajesh Kumar',w:'Vidyanagar',v:'1,240',color:'#F59E0B'},{init:'PK',n:'Priya Kumar',w:'Keshwapur',v:'890',color:'#8B5CF6'},{init:'AS',n:'Anand Sharma',w:'Saidapur',v:'720',color:'#10B981'},{init:'SN',n:'Sunita Nair',w:'Saptapur',v:'610',color:'#3B82F6'},{init:'MR',n:'Mohan Reddy',w:'Gopankoppa',v:'570',color:'#EF4444'},
+],[(d)=>`<div style="width:28px;height:28px;border-radius:50%;background:${d.color};display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;flex-shrink:0;margin-right:8px;">${d.init}</div>`,(d)=>`<div style="flex:1;min-width:0;"><div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.n}</div><div style="font-size:.68rem;color:var(--text-muted);">${d.w}</div></div>`,(d)=>`<div style="font-size:.9rem;font-weight:800;color:var(--blue-600);">${d.v}<div style="font-size:.6rem;color:var(--text-muted);">pts</div></div>`]);
+const f={family:'Inter',size:11};
+new Chart(document.getElementById('radarChart'),{type:'radar',data:{labels:['Resolution Rate','Speed','Rating','SLA','Volume'],datasets:[{label:'Roads',data:[87,75,82,80,90],borderColor:'#EF4444',backgroundColor:'rgba(239,68,68,.1)',pointBackgroundColor:'#EF4444'},{label:'SWM',data:[82,85,80,88,78],borderColor:'#10B981',backgroundColor:'rgba(16,185,129,.1)',pointBackgroundColor:'#10B981'},{label:'HESCOM',data:[79,70,78,75,65],borderColor:'#F59E0B',backgroundColor:'rgba(245,158,11,.1)',pointBackgroundColor:'#F59E0B'}]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:f,boxWidth:10}}},scales:{r:{ticks:{font:{family:'Inter',size:9}},grid:{color:'rgba(0,0,0,.06)'}}}}});
+new Chart(document.getElementById('distChart'),{type:'bar',data:{labels:['< 2h','2-4h','4-8h','8-24h','> 24h'],datasets:[{label:'Officers',data:[8,15,12,7,5],backgroundColor:['#10B981','#3B82F6','#F59E0B','#EF4444','#991B1B'],borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:f}},y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:f}}}}});
+</script></body></html>
