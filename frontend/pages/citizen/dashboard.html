@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Dashboard — CivicSense</title>
+  <link rel="stylesheet" href="../../static/css/civicsense.css">
+  <link rel="stylesheet" href="../../static/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="icon" href="../../static/images/logo.svg">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link" data-page="dashboard">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard
+    </a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="report.html" class="sidebar-link" data-page="report">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue
+    </a>
+    <a href="complaints.html" class="sidebar-link" data-page="complaints">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints <span class="link-badge" id="pendingBadge">3</span>
+    </a>
+    <p class="nav-section-label">Community</p>
+    <a href="../public/map.html" class="sidebar-link">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618z"/></svg>Public Map
+    </a>
+    <a href="../public/leaderboard.html" class="sidebar-link">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3-6 2-2-5z"/></svg>Leaderboard
+    </a>
+    <a href="../public/track.html" class="sidebar-link">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Track Complaint
+    </a>
+    <p class="nav-section-label">Account</p>
+    <a href="notifications.html" class="sidebar-link" data-page="notifications">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>Notifications <span class="link-badge" id="notifBadge" style="background:var(--danger-500);">5</span>
+    </a>
+    <a href="profile.html" class="sidebar-link" data-page="profile">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>My Profile
+    </a>
+    <a href="settings.html" class="sidebar-link" data-page="settings">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;">
+        <div class="sidebar-user-name" id="sidebarName">Loading...</div>
+        <div class="sidebar-user-role" id="sidebarRole">Citizen</div>
+      </div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN -->
+<div class="dash-main">
+  <!-- TOPBAR -->
+  <header class="dash-topbar">
+    <button class="menu-btn" id="menuBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <nav class="breadcrumb flex-1">
+      <a href="../../index.html">CivicSense</a>
+      <span class="sep">›</span>
+      <span class="current" id="pageTitle">Dashboard</span>
+    </nav>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search complaints..." id="globalSearch">
+    </div>
+    <button class="theme-btn" data-theme-toggle title="Toggle theme"><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown">
+      <button class="notif-btn" data-toggle="notifDropdown">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="dropdown-menu" id="notifDropdown" style="width:310px;">
+        <div style="padding:12px 16px;font-weight:700;font-size:.875rem;border-bottom:1px solid var(--border);">Notifications</div>
+        <div class="notif-item unread"><div class="notif-icon" style="background:var(--success-100);color:var(--success-700);">✅</div><div><div class="notif-title">CS-2025-1234 Resolved!</div><div class="notif-time">2h ago · Click to verify</div></div></div>
+        <div class="notif-item unread"><div class="notif-icon" style="background:var(--blue-100);color:var(--blue-600);">🔧</div><div><div class="notif-title">Officer assigned to CS-2025-1198</div><div class="notif-time">5h ago</div></div></div>
+        <div class="notif-item"><div class="notif-icon" style="background:var(--amber-100);color:var(--amber-600);">⚠️</div><div><div class="notif-title">SLA warning for CS-2025-1050</div><div class="notif-time">1d ago</div></div></div>
+        <div style="padding:10px;text-align:center;border-top:1px solid var(--border);"><a href="notifications.html" style="font-size:.8rem;color:var(--blue-500);font-weight:600;">View all notifications →</a></div>
+      </div>
+    </div>
+    <div class="dropdown">
+      <div class="user-avatar" data-toggle="userDropdown" id="topbarAvatar">U</div>
+      <div class="dropdown-menu" id="userDropdown">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--border);"><div style="font-weight:600;font-size:.875rem;" id="topbarName">User</div><div style="font-size:.75rem;color:var(--text-muted);">Citizen Account</div></div>
+        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD CONTENT -->
+  <div class="dash-content">
+    <div class="page-header flex justify-between items-center">
+      <div>
+        <h1 class="page-title">Good morning, <span id="userName">Citizen</span> 👋</h1>
+        <p class="page-subtitle" id="dashSubtitle">Here's what's happening with your civic reports today</p>
+      </div>
+      <a href="report.html" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Report Issue
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid g-cols-4 g-gap-4" style="margin-bottom:24px;">
+      <div class="stat-card blue anim-up">
+        <div class="stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg></div>
+        <div class="stat-value" id="statTotal" data-count="12">0</div>
+        <div class="stat-label">Total Reports</div>
+        <div class="stat-change up" id="statTotalChange">All time</div>
+      </div>
+      <div class="stat-card green anim-up anim-up-1">
+        <div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="stat-value" id="statResolved" data-count="8">0</div>
+        <div class="stat-label">Resolved</div>
+        <div class="stat-change up">67% of total</div>
+      </div>
+      <div class="stat-card amber anim-up anim-up-2">
+        <div class="stat-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="stat-value" id="statPending" data-count="3">0</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-change down">Needs attention</div>
+      </div>
+      <div class="stat-card anim-up anim-up-3">
+        <div class="stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+        <div class="stat-value" id="statPoints" data-count="240">0</div>
+        <div class="stat-label">Civic Points</div>
+        <div class="stat-change up">Bronze tier 🥉</div>
+      </div>
+    </div>
+
+    <!-- Charts + Recent -->
+    <div class="grid" style="grid-template-columns:1fr 340px;gap:22px;margin-bottom:22px;">
+      <div class="card">
+        <div class="card-header flex justify-between items-center">
+          <div><div class="chart-title">My Complaint Activity</div><div class="chart-sub">Monthly trend of your reports</div></div>
+          <select class="form-control" style="width:auto;font-size:.8rem;" onchange="refreshChart(this.value)">
+            <option value="6">Last 6 months</option><option value="12">Last year</option>
+          </select>
+        </div>
+        <div class="card-body"><canvas id="activityChart" height="200"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="chart-title">Issues by Category</div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <div style="width:160px;"><canvas id="catChart"></canvas></div>
+          <div id="catLegend" style="width:100%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent complaints -->
+    <div class="card" style="margin-bottom:22px;">
+      <div class="card-header flex justify-between items-center">
+        <h3 style="font-size:1rem;font-weight:700;">Recent Complaints</h3>
+        <a href="complaints.html" class="btn btn-ghost btn-sm">View All →</a>
+      </div>
+      <div id="recentComplaints" class="card-body" style="padding:0;display:flex;flex-direction:column;">
+        <div style="text-align:center;padding:30px;color:var(--text-muted);">Loading complaints...</div>
+      </div>
+    </div>
+
+    <!-- Quick actions + Points progress -->
+    <div class="grid g-cols-2 g-gap-5">
+      <div class="card">
+        <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">⚡ Quick Actions</h3></div>
+        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a href="report.html" class="quick-action-btn"><div class="qa-icon" style="background:var(--blue-100);color:var(--blue-600);">📝</div><div class="qa-info"><div class="qa-title">Report Issue</div><div class="qa-count">Takes 30 seconds</div></div></a>
+          <a href="complaints.html" class="quick-action-btn"><div class="qa-icon" style="background:var(--amber-100);color:var(--amber-600);">📋</div><div class="qa-info"><div class="qa-title">My Reports</div><div class="qa-count" id="qaCount">12 total</div></div></a>
+          <a href="../public/track.html" class="quick-action-btn"><div class="qa-icon" style="background:var(--success-100);color:var(--success-700);">🔍</div><div class="qa-info"><div class="qa-title">Track Status</div><div class="qa-count">Any complaint ID</div></div></a>
+          <a href="../public/map.html" class="quick-action-btn"><div class="qa-icon" style="background:#EDE9FE;color:#7C3AED;">🗺️</div><div class="qa-info"><div class="qa-title">Live City Map</div><div class="qa-count">See all issues</div></div></a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🏅 Civic Points Progress</h3></div>
+        <div class="card-body">
+          <div style="text-align:center;margin-bottom:18px;">
+            <div style="font-size:2.5rem;font-weight:900;color:var(--blue-600);" id="pointsDisplay">240</div>
+            <div style="font-size:.8rem;color:var(--text-muted);">Civic Points</div>
+            <div class="badge badge-assigned" style="margin-top:6px;">🥉 Bronze Tier</div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px;"><span>Progress to Silver</span><span style="font-weight:600;">240 / 400</span></div>
+            <div class="progress-bar"><div class="progress-fill blue" style="width:60%;"></div></div>
+            <div style="font-size:.72rem;color:var(--text-muted);margin-top:4px;">160 more points to Silver 🥈</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+            <div style="display:flex;justify-content:space-between;color:var(--text-muted);"><span>📝 Report an issue</span><span style="font-weight:600;color:var(--success-500);">+10 pts</span></div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-muted);"><span>✅ Verify resolution</span><span style="font-weight:600;color:var(--success-500);">+5 pts</span></div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-muted);"><span>⭐ Leave feedback</span><span style="font-weight:600;color:var(--success-500);">+3 pts</span></div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-muted);"><span>👍 Support a complaint</span><span style="font-weight:600;color:var(--success-500);">+2 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+// Auth guard
+if (!CS.Auth.requireAuth('CITIZEN')) throw new Error('Not authenticated');
+
+// Load user
+const user = CS.Auth.getUser();
+if (user) {
+  const name = user.name || (user.firstName + ' ' + user.lastName);
+  document.getElementById('userName').textContent      = name.split(' ')[0];
+  document.getElementById('sidebarName').textContent   = name;
+  document.getElementById('sidebarAvatar').textContent = name[0].toUpperCase();
+  document.getElementById('topbarName').textContent    = name;
+  document.getElementById('topbarAvatar').textContent  = name[0].toUpperCase();
+  document.getElementById('sidebarRole').textContent   = user.ward ? `Citizen · ${user.ward}` : 'Citizen';
+  if (user.civicPoints !== undefined) {
+    document.getElementById('statPoints').dataset.count = user.civicPoints;
+    document.getElementById('pointsDisplay').textContent = user.civicPoints;
+  }
+}
+
+// Active link
+document.querySelectorAll('.sidebar-link[data-page]').forEach(a => {
+  if (a.dataset.page === 'dashboard') a.classList.add('active');
+});
+
+// Sidebar toggle
+document.getElementById('menuBtn').addEventListener('click', () => {
+  const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebarOverlay');
+  sb.classList.toggle('open'); ov.classList.toggle('open');
+});
+document.getElementById('sidebarOverlay').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+});
+
+// Demo complaints data
+const demoComplaints = [
+  {id:'CS-2025-1301',title:'Large pothole on 5th Main Road',cat:'Road Damage',catCls:'road',status:'IN_PROGRESS',statusCls:'inprogress',priority:'high',loc:'Vidyanagar',date:'18 Jun'},
+  {id:'CS-2025-1290',title:'Garbage overflow near apartment',cat:'Garbage',catCls:'garbage',status:'ASSIGNED',statusCls:'assigned',priority:'medium',loc:'Keshwapur',date:'17 Jun'},
+  {id:'CS-2025-1280',title:'Street light not working near school',cat:'Street Light',catCls:'light',status:'PENDING',statusCls:'pending',priority:'high',loc:'Saptapur',date:'16 Jun'},
+  {id:'CS-2025-1250',title:'Water leakage on main road',cat:'Water Leakage',catCls:'water',status:'RESOLVED',statusCls:'resolved',priority:'high',loc:'Saidapur',date:'14 Jun'},
+  {id:'CS-2025-1234',title:'Drain blocked near park entrance',cat:'Drainage',catCls:'drainage',status:'RESOLVED',statusCls:'resolved',priority:'medium',loc:'Gopankoppa',date:'12 Jun'},
+];
+
+const rcEl = document.getElementById('recentComplaints');
+rcEl.innerHTML = demoComplaints.map(c => `
+  <a href="complaint-detail.html?id=${c.id}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);text-decoration:none;color:inherit;transition:var(--transition-fast);" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=''">
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;"><span style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;color:var(--text-muted);">${c.id}</span><span class="badge badge-${c.statusCls}" style="font-size:.62rem;">${c.status.replace('_',' ')}</span></div>
+      <div style="font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div>
+      <div style="font-size:.72rem;color:var(--text-muted);margin-top:2px;"><span class="cat-chip cat-${c.catCls}" style="font-size:.65rem;">${c.cat}</span> · 📍 ${c.loc} · ${c.date}</div>
+    </div>
+    <div><span class="priority-badge ${c.priority}">${c.priority.toUpperCase()}</span></div>
+  </a>`).join('');
+
+// Charts
+const font = { family: 'Inter', size: 11 };
+new Chart(document.getElementById('activityChart'), {
+  type:'bar',
+  data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{label:'Reported',data:[1,2,1,3,2,3],backgroundColor:'rgba(59,130,246,.7)',borderRadius:5},{label:'Resolved',data:[0,2,1,2,2,3],backgroundColor:'rgba(16,185,129,.7)',borderRadius:5}] },
+  options:{ responsive:true, plugins:{legend:{position:'top',labels:{font,boxWidth:10}}}, scales:{x:{grid:{display:false},ticks:{font}},y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font,stepSize:1}}} }
+});
+
+const cats = [{l:'Road',v:4,c:'#EF4444'},{l:'Garbage',v:3,c:'#10B981'},{l:'Light',v:2,c:'#F59E0B'},{l:'Water',v:2,c:'#3B82F6'},{l:'Drain',v:1,c:'#8B5CF6'}];
+new Chart(document.getElementById('catChart'), {
+  type:'doughnut',
+  data:{ labels:cats.map(c=>c.l), datasets:[{data:cats.map(c=>c.v),backgroundColor:cats.map(c=>c.c),borderWidth:0}] },
+  options:{ responsive:true, cutout:'65%', plugins:{legend:{display:false}} }
+});
+document.getElementById('catLegend').innerHTML = cats.map(c => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:.75rem;"><div style="display:flex;align-items:center;gap:6px;"><div style="width:8px;height:8px;border-radius:50%;background:${c.c};"></div>${c.l}</div><strong>${c.v}</strong></div>`).join('');
+
+function refreshChart(months) { CS.Toast.info('Updated', `Showing last ${months} months`); }
+
+// Greet by time
+const h = new Date().getHours();
+const greeting = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+document.querySelector('.page-title').innerHTML = `${greeting}, <span id="userName">${(user?.name||'Citizen').split(' ')[0]}</span> 👋`;
+</script>
+</body>
+</html>

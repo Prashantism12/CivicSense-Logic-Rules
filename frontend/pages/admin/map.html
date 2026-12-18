@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Issue Map — CivicSense Admin</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#FBB040;text-transform:uppercase;">🛡️ Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="analytics.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg>All Complaints <span class="link-badge">186</span></a>
+    <a href="map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3"/></svg>Issue Map</a>
+    <p class="nav-section-label">Management</p>
+    <a href="employees.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Employees</a>
+    <a href="departments.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Departments</a>
+    <a href="citizens.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Citizens</a>
+    <p class="nav-section-label">Reports</p>
+    <a href="leaderboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3"/></svg>Leaderboard</a>
+    <a href="audit.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944"/></svg>Audit Logs</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);" id="sidebarAvatar">A</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Department Admin</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div><div class="dash-main"><header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><span class="current">Issue Map</span></nav>
+    <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Search..." id="adminSearch"></div>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" data-toggle="aUD" id="topbarAvatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">A</div>
+    <div class="dropdown-menu" id="aUD"><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">Live Issue Map</h1><p class="page-subtitle">Real-time view of all complaints across Hubballi-Dharwad</p></div>
+<div style="display:flex;gap:8px;">
+  <select class="form-control" style="width:auto;" onchange="filterMap(this.value)"><option value="">All Status</option><option value="PENDING">Pending</option><option value="IN_PROGRESS">In Progress</option><option value="RESOLVED">Resolved</option></select>
+  <select class="form-control" style="width:auto;" onchange="filterMapCat(this.value)"><option value="">All Categories</option><option>Road Damage</option><option>Garbage</option><option>Street Light</option><option>Water Leakage</option><option>Drainage</option></select>
+</div>
+</div>
+<div style="position:relative;">
+  <div style="position:absolute;top:14px;left:14px;z-index:500;display:flex;flex-direction:column;gap:8px;">
+    <div class="card" style="padding:10px 14px;"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Legend</div>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:.78rem;">
+        <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:10px;border-radius:50%;background:#EF4444;"></div>Pending</div>
+        <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:10px;border-radius:50%;background:#8B5CF6;"></div>In Progress</div>
+        <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:10px;border-radius:50%;background:#10B981;"></div>Resolved</div>
+        <div style="display:flex;align-items:center;gap:6px;"><div style="width:10px;height:10px;border-radius:50%;background:#991B1B;"></div>Escalated</div>
+      </div>
+    </div>
+    <div class="card" style="padding:10px 14px;">
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Stats</div>
+      <div style="font-size:.78rem;display:flex;flex-direction:column;gap:3px;"><div><strong style="color:var(--amber-600);">8</strong> Pending</div><div><strong style="color:#8B5CF6;">22</strong> In Progress</div><div><strong style="color:var(--success-500);">147</strong> Resolved</div><div><strong style="color:var(--danger-500);">3</strong> Escalated</div></div>
+    </div>
+  </div>
+  <div id="adminMap" style="height:calc(100vh - 200px);min-height:500px;border-radius:var(--radius-xl);border:1px solid var(--border);"></div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('ADMIN');
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+const complaints=[
+  {lat:15.41,lng:77.6412,title:'Large pothole on 5th Main',status:'IN_PROGRESS',color:'#8B5CF6',emoji:'🚧',ward:'Vidyanagar',id:'CS-2025-1301'},
+  {lat:12.9352,lng:77.6245,title:'Garbage overflow near park',status:'PENDING',color:'#EF4444',emoji:'🗑️',ward:'Keshwapur',id:'CS-2025-1310'},
+  {lat:12.9082,lng:77.6476,title:'Street light not working',status:'RESOLVED',color:'#10B981',emoji:'💡',ward:'Gopankoppa',id:'CS-2025-1250'},
+  {lat:13.0298,lng:75.0763,title:'Water leakage from pipeline',status:'PENDING',color:'#EF4444',emoji:'💧',ward:'Mantur Road',id:'CS-2025-1318'},
+  {lat:12.9698,lng:77.7500,title:'Pothole causing accidents',status:'RESOLVED',color:'#10B981',emoji:'🚧',ward:'Saptapur',id:'CS-2025-1280'},
+  {lat:12.9279,lng:77.5610,title:'Drain blocked near school',status:'IN_PROGRESS',color:'#8B5CF6',emoji:'🚰',ward:'Anand Nagar',id:'CS-2025-1295'},
+  {lat:12.9120,lng:77.6310,title:'Sewage overflow near hospital',status:'ESCALATED',color:'#991B1B',emoji:'🚨',ward:'Gopankoppa',id:'CS-2025-1320'},
+  {lat:13.0210,lng:77.5690,title:'Garbage dump overflowing',status:'RESOLVED',color:'#10B981',emoji:'🗑️',ward:'Hebballi',id:'CS-2025-1260'},
+  {lat:12.9615,lng:77.6460,title:'Road damaged after rains',status:'PENDING',color:'#EF4444',emoji:'🚧',ward:'Saidapur',id:'CS-2025-1315'},
+  {lat:13.0550,lng:75.0750,title:'Street light broken',status:'PENDING',color:'#EF4444',emoji:'💡',ward:'Mantur Road',id:'CS-2025-1318'},
+  {lat:12.9000,lng:77.6500,title:'Broken footpath tiles',status:'IN_PROGRESS',color:'#8B5CF6',emoji:'🏗️',ward:'Navalur',id:'CS-2025-1305'},
+  {lat:12.9450,lng:77.5750,title:'Water pipe burst on road',status:'ESCALATED',color:'#991B1B',emoji:'💧',ward:'Dajiban Peth',id:'CS-2025-1298'},
+];
+window.addEventListener('load',()=>{
+  const map=L.map('adminMap').setView([15.41,75.07],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+  complaints.forEach(c=>{
+    const icon=L.divIcon({html:`<div style="width:26px;height:26px;background:${c.color};border-radius:50%;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.3);">${c.emoji}</div>`,iconSize:[26,26],iconAnchor:[13,13],className:''});
+    L.marker([c.lat,c.lng],{icon}).addTo(map).bindPopup(`<div style="font-family:Inter,sans-serif;min-width:180px;"><div style="font-weight:700;font-size:.875rem;">${c.emoji} ${c.title}</div><div style="font-size:.72rem;color:#6B7280;margin:4px 0;">📍 ${c.ward} · <span style="color:${c.color};font-weight:600;">${c.status}</span></div><div style="font-size:.72rem;color:var(--gray-400);">${c.id}</div><br><a href="complaints.html" style="color:var(--blue-500);font-size:.75rem;">Open in Admin →</a></div>`,{closeButton:false});
+  });
+});
+function filterMap(status){CS.Toast.info('Filter','Map filtered by status: '+(status||'All'));}
+function filterMapCat(cat){CS.Toast.info('Filter','Map filtered by: '+(cat||'All'));}
+</script></body></html>

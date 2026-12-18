@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Report Issue — CivicSense</title>
+  <link rel="stylesheet" href="../../static/css/civicsense.css">
+  <link rel="stylesheet" href="../../static/css/dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" href="../../static/images/logo.svg">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+
+  <header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Report Issue</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="user-avatar" id="topbarAvatar" style="cursor:pointer;" onclick="CS.Auth.logout()">U</div>
+  </header>
+<div class="dash-content">
+<div class="page-header"><h1 class="page-title">Report a Civic Issue</h1><p class="page-subtitle">Fill in the details below. AI validates images and detects duplicates automatically.</p></div>
+
+<div class="grid" style="grid-template-columns:1fr 360px;gap:24px;">
+<div style="display:flex;flex-direction:column;gap:20px;">
+
+<!-- Category Selection -->
+<div class="card">
+  <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">1. Select Issue Category *</h3></div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;" id="catGrid">
+      <button class="cat-btn" data-cat="ROAD_DAMAGE" onclick="selectCat(this)"><span style="font-size:1.6rem;">🚧</span><span>Road Damage</span></button>
+      <button class="cat-btn" data-cat="GARBAGE" onclick="selectCat(this)"><span style="font-size:1.6rem;">🗑️</span><span>Garbage</span></button>
+      <button class="cat-btn" data-cat="STREET_LIGHT" onclick="selectCat(this)"><span style="font-size:1.6rem;">💡</span><span>Street Light</span></button>
+      <button class="cat-btn" data-cat="WATER_LEAKAGE" onclick="selectCat(this)"><span style="font-size:1.6rem;">💧</span><span>Water Leak</span></button>
+      <button class="cat-btn" data-cat="DRAINAGE" onclick="selectCat(this)"><span style="font-size:1.6rem;">🚰</span><span>Drainage</span></button>
+      <button class="cat-btn" data-cat="SANITATION" onclick="selectCat(this)"><span style="font-size:1.6rem;">🧹</span><span>Sanitation</span></button>
+      <button class="cat-btn" data-cat="PUBLIC_PROPERTY" onclick="selectCat(this)"><span style="font-size:1.6rem;">🏗️</span><span>Public Property</span></button>
+      <button class="cat-btn" data-cat="OTHERS" onclick="selectCat(this)"><span style="font-size:1.6rem;">📋</span><span>Others</span></button>
+    </div>
+    <input type="hidden" id="selectedCat" value="">
+  </div>
+</div>
+
+<!-- Details -->
+<div class="card">
+  <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">2. Describe the Issue *</h3></div>
+  <div class="card-body">
+    <div class="form-group"><label class="form-label">Title *</label><input type="text" id="issueTitle" class="form-control" placeholder="e.g. Large pothole causing accidents near HDFC Bank" maxlength="100"></div>
+    <div class="form-group"><label class="form-label">Description *</label><textarea id="issueDesc" class="form-control" rows="4" placeholder="Describe the issue in detail — size, severity, how long it's been there, impact on residents..." maxlength="1000"></textarea><div style="display:flex;justify-content:flex-end;font-size:.72rem;color:var(--text-muted);margin-top:4px;"><span id="descCount">0</span>/1000</div></div>
+    <div class="form-group"><label class="form-label">Priority</label>
+      <div style="display:flex;gap:10px;">
+        <label class="checkbox-label"><input type="radio" name="priority" value="LOW" class="checkbox-input"><span class="checkbox-custom" style="border-radius:50%;"></span><span style="font-size:.85rem;">🟢 Low</span></label>
+        <label class="checkbox-label"><input type="radio" name="priority" value="MEDIUM" class="checkbox-input" checked><span class="checkbox-custom" style="border-radius:50%;"></span><span style="font-size:.85rem;">🟡 Medium</span></label>
+        <label class="checkbox-label"><input type="radio" name="priority" value="HIGH" class="checkbox-input"><span class="checkbox-custom" style="border-radius:50%;"></span><span style="font-size:.85rem;">🔴 High</span></label>
+        <label class="checkbox-label"><input type="radio" name="priority" value="EMERGENCY" class="checkbox-input"><span class="checkbox-custom" style="border-radius:50%;"></span><span style="font-size:.85rem;">🚨 Emergency</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Location -->
+<div class="card">
+  <div class="card-header flex justify-between items-center"><h3 style="font-size:1rem;font-weight:700;">3. Location *</h3><button class="btn btn-ghost btn-sm" onclick="getGPS()">📍 Use GPS</button></div>
+  <div class="card-body">
+    <div class="form-group"><label class="form-label">Address / Description</label><input type="text" id="issueLocation" class="form-control" placeholder="e.g. Near HDFC Bank, 5th Main Road, Vidyanagar"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div class="form-group"><label class="form-label">Ward / Area *</label>
+        <select id="issueWard" class="form-control">
+          <option value="">Select ward</option>
+          <option>Vidyanagar</option><option>Keshwapur</option><option>Saptapur</option><option>Saidapur</option><option>Gopankoppa</option><option>Navalur</option><option>Anand Nagar</option><option>Mantur Road</option><option>Hebballi</option><option>Tarihal</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Zone</label>
+        <select id="issueZone" class="form-control">
+          <option>East Zone</option><option>South Zone</option><option>North Zone</option><option>West Zone</option><option>Hubballi Zone</option><option>Dharwad Zone</option>
+        </select>
+      </div>
+    </div>
+    <div id="reportMap" style="height:220px;border-radius:var(--radius-lg);border:1px solid var(--border);"></div>
+    <input type="hidden" id="issueLat" value="15.41">
+    <input type="hidden" id="issueLng" value="75.07">
+    <p style="font-size:.72rem;color:var(--text-muted);margin-top:6px;">📍 Click on the map to set the exact location</p>
+  </div>
+</div>
+
+<!-- Photos -->
+<div class="card">
+  <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">4. Upload Evidence Photos *</h3></div>
+  <div class="card-body">
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+      <input type="file" id="photoInput" multiple accept="image/*" style="display:none;" onchange="CS.handleFiles([...this.files],document.getElementById('photoPreview'),{max:5})">
+      <div class="upload-icon">📷</div>
+      <div class="upload-text"><strong>Click to upload</strong> or drag &amp; drop<br><span style="font-size:.75rem;">Max 5 images · 5MB each · JPG/PNG/WEBP</span></div>
+    </div>
+    <div id="photoPreview" class="preview-grid" style="margin-top:12px;"></div>
+    <div id="aiValidation" style="display:none;" class="alert alert-success" style="margin-top:10px;"><span>✅</span><span>Image validated — appears to be a genuine civic issue.</span></div>
+  </div>
+</div>
+
+<!-- Duplicate check -->
+<div id="dupSection" class="card" style="display:none;border-left:4px solid var(--amber-500);">
+  <div class="card-header" style="background:var(--amber-50);"><h3 style="font-size:1rem;font-weight:700;color:var(--amber-700);">⚠️ Similar Issue Found Nearby</h3></div>
+  <div class="card-body">
+    <p style="font-size:.875rem;color:var(--text-secondary);margin-bottom:12px;">We found a similar complaint nearby. Would you like to support it instead?</p>
+    <div id="dupCard" style="padding:12px;background:var(--amber-50);border-radius:var(--radius-md);margin-bottom:12px;"></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-amber" onclick="supportExisting()">👍 Support Existing</button>
+      <button class="btn btn-ghost" onclick="submitAnyway()">📝 Submit New Report</button>
+    </div>
+  </div>
+</div>
+
+<button class="btn btn-primary btn-lg w-full" id="submitBtn" onclick="submitReport()" style="justify-content:center;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+  Submit Report
+</button>
+</div>
+
+<!-- Right panel -->
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="card" style="background:linear-gradient(135deg,var(--blue-900),var(--blue-700));border:none;">
+    <div class="card-body" style="padding:20px;color:white;">
+      <h4 style="font-size:.95rem;font-weight:700;margin-bottom:12px;">⚡ AI Chatbot Fill</h4>
+      <p style="font-size:.8rem;color:rgba(255,255,255,.7);margin-bottom:12px;">Describe your issue in plain language and we'll fill the form automatically.</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="chatFill" class="form-control" style="font-size:.8rem;" placeholder="e.g. big pothole on indiranagar road..."><button class="btn btn-amber btn-sm" onclick="chatFill()">Go</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="chat-opt" onclick="quickFill('pothole on main road')">🚧 Pothole</button>
+        <button class="chat-opt" onclick="quickFill('garbage overflow near park')">🗑️ Garbage</button>
+        <button class="chat-opt" onclick="quickFill('streetlight not working')">💡 Light</button>
+        <button class="chat-opt" onclick="quickFill('water pipe leaking')">💧 Water</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body" style="padding:16px;">
+      <h4 style="font-size:.875rem;font-weight:700;margin-bottom:12px;">📋 Reporting Tips</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:.8rem;color:var(--text-secondary);">
+        <div style="display:flex;gap:8px;"><span>📸</span><span>Upload clear photos from multiple angles</span></div>
+        <div style="display:flex;gap:8px;"><span>📍</span><span>Use GPS for precise location</span></div>
+        <div style="display:flex;gap:8px;"><span>📝</span><span>Include landmarks in description</span></div>
+        <div style="display:flex;gap:8px;"><span>⚡</span><span>Accurate info = faster resolution</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="background:var(--amber-50);border-color:var(--amber-200);">
+    <div class="card-body" style="padding:14px;">
+      <div style="font-size:.8rem;font-weight:700;color:var(--amber-700);margin-bottom:4px;">🏅 Earn Points</div>
+      <div style="font-size:.78rem;color:var(--amber-600);">+10 civic points for every genuine report submitted!</div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="toast-container"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u = CS.Auth.getUser();
+if(_u){
+  const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';
+  const el=document.getElementById('sidebarAvatar'); if(el) el.textContent=n[0].toUpperCase();
+  const nl=document.getElementById('sidebarName'); if(nl) nl.textContent=n;
+  const ta=document.getElementById('topbarAvatar'); if(ta) ta.textContent=n[0].toUpperCase();
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+});
+const _path=window.location.pathname.split('/').pop();
+document.querySelectorAll('.sidebar-link').forEach(a=>{
+  if(a.getAttribute('href')===_path) a.classList.add('active');
+});
+</script>
+<script>
+let reportMap, reportMarker;
+
+window.addEventListener('load', () => {
+  const lat = parseFloat(document.getElementById('issueLat').value);
+  const lng = parseFloat(document.getElementById('issueLng').value);
+  reportMap = L.map('reportMap').setView([lat,lng],14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(reportMap);
+  const icon = L.divIcon({html:'<div style="width:22px;height:22px;background:#EF4444;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,.3);"></div>',iconSize:[22,22],iconAnchor:[11,11],className:''});
+  reportMarker = L.marker([lat,lng],{draggable:true,icon}).addTo(reportMap);
+  reportMarker.on('dragend', e => {
+    const ll = e.target.getLatLng();
+    document.getElementById('issueLat').value = ll.lat;
+    document.getElementById('issueLng').value = ll.lng;
+  });
+  reportMap.on('click', e => {
+    reportMarker.setLatLng(e.latlng);
+    document.getElementById('issueLat').value = e.latlng.lat;
+    document.getElementById('issueLng').value = e.latlng.lng;
+    CS.Toast.info('Location set','Drag marker to fine-tune.');
+  });
+
+  // Pre-fill from URL params
+  const params = new URLSearchParams(location.search);
+  if(params.get('cat')) {
+    const btn = document.querySelector(`[data-cat="${params.get('cat')}"]`);
+    if(btn) selectCat(btn);
+  }
+});
+
+// Drag-and-drop upload
+CS.initUpload('uploadZone','photoInput','photoPreview',{max:5,onFile:()=>{
+  setTimeout(()=>{document.getElementById('aiValidation').style.display='flex';},1200);
+  setTimeout(checkDuplicates, 1500);
+}});
+
+document.getElementById('issueDesc').addEventListener('input', function(){
+  document.getElementById('descCount').textContent = this.value.length;
+});
+
+function selectCat(btn) {
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('selectedCat').value = btn.dataset.cat;
+}
+
+async function getGPS() {
+  CS.Toast.info('Getting location','Accessing GPS...');
+  try {
+    const pos = await CS.Geo.getPosition();
+    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+    document.getElementById('issueLat').value = lat;
+    document.getElementById('issueLng').value = lng;
+    reportMap.setView([lat,lng],16);
+    reportMarker.setLatLng([lat,lng]);
+    const addr = await CS.Geo.reverseGeocode(lat,lng);
+    document.getElementById('issueLocation').value = addr;
+    CS.Toast.success('Location found','GPS coordinates captured.');
+  } catch(e) { CS.Toast.error('GPS Error',e.message); }
+}
+
+function checkDuplicates() {
+  const cat = document.getElementById('selectedCat').value;
+  if(!cat) return;
+  setTimeout(() => {
+    if(Math.random() > 0.6) {
+      document.getElementById('dupSection').style.display = '';
+      document.getElementById('dupCard').innerHTML = `<div style="font-weight:600;font-size:.85rem;">CS-2025-1299 — Similar Pothole Reported</div><div style="font-size:.75rem;color:var(--gray-500);margin-top:4px;">📍 50m away · Filed 2 days ago · 3 supporters · Status: In Progress</div>`;
+    }
+  }, 800);
+}
+
+function supportExisting() { CS.Toast.success('Supported!','You supported CS-2025-1299. +2 civic points added.'); document.getElementById('dupSection').style.display='none'; }
+function submitAnyway() { document.getElementById('dupSection').style.display='none'; }
+
+async function submitReport() {
+  const cat   = document.getElementById('selectedCat').value;
+  const title = document.getElementById('issueTitle').value.trim();
+  const desc  = document.getElementById('issueDesc').value.trim();
+  const ward  = document.getElementById('issueWard').value;
+  if(!cat)   return CS.Toast.error('Category required','Select an issue category.');
+  if(!title) return CS.Toast.error('Title required','Enter a brief title.');
+  if(title.length < 10) return CS.Toast.error('Too short','Title must be at least 10 characters.');
+  if(!desc || desc.length < 20) return CS.Toast.error('Description required','Add at least 20 characters.');
+  if(!ward)  return CS.Toast.error('Ward required','Select your ward/area.');
+  const btn = document.getElementById('submitBtn');
+  CS.setLoading(btn,true);
+  await new Promise(r=>setTimeout(r,1400));
+  const id = 'CS-2025-' + (1300 + Math.floor(Math.random()*100));
+  CS.Toast.success('Report Submitted! 🎉',`Complaint ID: ${id} — You earned +10 civic points!`);
+  setTimeout(()=>window.location.href='complaints.html',2000);
+  CS.setLoading(btn,false);
+}
+
+function chatFill() {
+  const text = document.getElementById('chatFill').value.toLowerCase();
+  if(text.includes('pothole')||text.includes('road')) { document.querySelector('[data-cat="ROAD_DAMAGE"]')?.click(); document.getElementById('issueTitle').value='Road damage / pothole causing inconvenience'; }
+  else if(text.includes('garbage')||text.includes('waste')) { document.querySelector('[data-cat="GARBAGE"]')?.click(); document.getElementById('issueTitle').value='Garbage overflow / improper waste disposal'; }
+  else if(text.includes('light')||text.includes('lamp')) { document.querySelector('[data-cat="STREET_LIGHT"]')?.click(); document.getElementById('issueTitle').value='Street light not working'; }
+  else if(text.includes('water')||text.includes('pipe')) { document.querySelector('[data-cat="WATER_LEAKAGE"]')?.click(); document.getElementById('issueTitle').value='Water pipe leakage causing wastage'; }
+  CS.Toast.success('Auto-filled','Form filled based on your description!');
+}
+function quickFill(text) { document.getElementById('chatFill').value=text; chatFill(); }
+</script>
+<style>
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:var(--radius-lg);border:1.5px solid var(--border);background:var(--bg-card);cursor:pointer;transition:var(--transition-base);font-size:.75rem;font-weight:600;color:var(--text-secondary);}
+.cat-btn:hover{border-color:var(--blue-300);background:var(--blue-50);color:var(--blue-600);}
+.cat-btn.active{border-color:var(--blue-500);background:var(--blue-100);color:var(--blue-700);box-shadow:0 0 0 2px rgba(59,130,246,.15);}
+.chat-opt{padding:4px 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-full);font-size:.72rem;font-weight:500;color:rgba(255,255,255,.8);cursor:pointer;transition:var(--transition-fast);}
+.chat-opt:hover{background:rgba(255,255,255,.2);color:#fff;}
+</style>
+</body></html>

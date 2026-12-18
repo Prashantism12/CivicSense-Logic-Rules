@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>My Tasks — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#6EE7B7;text-transform:uppercase;">🔧 Field Officer</div></div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="tasks.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2"/><rect x="7" y="3" width="10" height="4" rx="1"/></svg>My Tasks <span class="link-badge">4</span></a>
+    <a href="../public/map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618z"/></svg>Live Map</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#10B981,#059669);" id="sidebarAvatar">E</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Officer</div><div class="sidebar-user-role">Field Officer</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">My Tasks</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="user-avatar" id="topbarAvatar">E</div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">My Tasks</h1><p class="page-subtitle">All complaints assigned to you</p></div><select class="form-control" style="width:auto;" onchange="CS.Toast.info('Sorted','Sorted by '+this.value)"><option>Sort: Priority</option><option>Sort: SLA</option><option>Sort: Date</option></select></div>
+<div class="filter-bar" style="margin-bottom:18px;">
+  <button class="chip active" onclick="filterT('all',this)">All Tasks</button>
+  <button class="chip" onclick="filterT('ASSIGNED',this)">📋 Assigned</button>
+  <button class="chip" onclick="filterT('IN_PROGRESS',this)">🔧 In Progress</button>
+  <button class="chip" onclick="filterT('RESOLVED',this)">✅ Resolved</button>
+  <button class="chip" style="border-color:var(--danger-300);color:var(--danger-500);" onclick="filterT('emergency',this)">🚨 Emergency</button>
+</div>
+<div id="taskList" style="display:flex;flex-direction:column;gap:12px;"></div>
+<div id="taskEmpty" class="empty-state" style="display:none;"><div class="empty-icon">✅</div><div class="empty-title">No tasks</div><div class="empty-desc">No tasks match this filter</div></div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('EMPLOYEE');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||'Officer';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});const sn=document.getElementById('sidebarName');if(sn)sn.textContent=n;}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+const myTasks=[
+  {id:'CS-2025-1312',title:'Sewage overflow near school',cat:'Drainage',catCls:'drainage',priority:'emergency',status:'ASSIGNED',sCls:'assigned',sla:'breach',loc:'Keshwapur, Block 7',filed:'Mohan Reddy',assigned:'12 Jun'},
+  {id:'CS-2025-1301',title:'Large pothole on 5th Main Road',cat:'Road Damage',catCls:'road',priority:'high',status:'IN_PROGRESS',sCls:'inprogress',sla:'ok',loc:'Vidyanagar, Ward 76',filed:'Rajesh Kumar',assigned:'14 Jun'},
+  {id:'CS-2025-1290',title:'Water leakage from pipeline',cat:'Water Leakage',catCls:'water',priority:'medium',status:'ASSIGNED',sCls:'assigned',sla:'ok',loc:'Saidapur, Sector 1',filed:'Sunita Nair',assigned:'13 Jun'},
+  {id:'CS-2025-1280',title:'Street light out near school',cat:'Street Light',catCls:'light',priority:'high',status:'ASSIGNED',sCls:'assigned',sla:'ok',loc:'Gopankoppa, Stage 2',filed:'Kavitha Patel',assigned:'10 Jun'},
+  {id:'CS-2025-1260',title:'Garbage overflow near park',cat:'Garbage',catCls:'garbage',priority:'medium',status:'RESOLVED',sCls:'resolved',sla:'ok',loc:'Navalur, 4th Block',filed:'Vijay Kumar',assigned:'9 Jun'},
+];
+function renderTasks(list){
+  const el=document.getElementById('taskList');
+  el.innerHTML=list.map(t=>`
+    <div class="card task-card" data-status="${t.status}" data-priority="${t.priority}" onclick="window.location='task-detail.html?id=${t.id}'" style="cursor:pointer;">
+      <div class="card-body" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;color:var(--text-muted);">${t.id}</span><span class="badge badge-${t.sCls}" style="font-size:.62rem;">${t.status.replace('_',' ')}</span><span class="priority-badge ${t.priority}" style="font-size:.62rem;">${t.priority.toUpperCase()}</span></div><h3 style="font-size:.95rem;font-weight:700;margin-bottom:3px;">${t.title}</h3><div style="font-size:.78rem;color:var(--text-muted);">📍 ${t.loc}</div></div>
+          <div style="text-align:right;flex-shrink:0;margin-left:16px;"><div style="font-size:.72rem;font-weight:600;color:${t.sla==='breach'?'var(--danger-500)':'var(--success-500)'};">${t.sla==='breach'?'⚠️ SLA Breached':'✅ On Track'}</div></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="cat-chip cat-${t.catCls}" style="font-size:.7rem;">${t.cat}</span>
+          <span style="font-size:.72rem;color:var(--text-muted);">Filed by ${t.filed} · Assigned ${t.assigned}</span>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            ${t.status!=='RESOLVED'?`<button class="btn btn-primary btn-xs" onclick="event.stopPropagation();CS.Toast.success('Started','Task marked In Progress.')">▶ Start</button><button class="btn btn-success btn-xs" onclick="event.stopPropagation();window.location='task-detail.html?id=${t.id}'">✓ Resolve</button>`:'<span style="font-size:.8rem;color:var(--success-500);font-weight:600;">✅ Completed</span>'}
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('taskEmpty').style.display=list.length?'none':'';
+}
+renderTasks(myTasks);
+function filterT(v,btn){document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTasks(v==='all'?myTasks:v==='emergency'?myTasks.filter(t=>t.priority==='emergency'):myTasks.filter(t=>t.status===v));}
+</script></body></html>

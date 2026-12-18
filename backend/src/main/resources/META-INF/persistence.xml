@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
+
+  <persistence-unit name="CivicSensePU" transaction-type="RESOURCE_LOCAL">
+
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <!-- Entity classes -->
+    <class>com.civicsense.model.User</class>
+    <class>com.civicsense.model.Complaint</class>
+    <class>com.civicsense.model.Department</class>
+    <class>com.civicsense.model.Employee</class>
+    <class>com.civicsense.model.ComplaintImage</class>
+    <class>com.civicsense.model.Feedback</class>
+    <class>com.civicsense.model.Notification</class>
+    <class>com.civicsense.model.AuditLog</class>
+
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+    <properties>
+      <!-- Database connection. URL / user / password are overridden at start-up from the environment variables
+           CIVICSENSE_DB_URL, CIVICSENSE_DB_USER, CIVICSENSE_DB_PASSWORD (see AppContextListener). Do NOT put the password here. -->
+      <property name="javax.persistence.jdbc.driver"   value="com.mysql.cj.jdbc.Driver"/>
+      <property name="javax.persistence.jdbc.url"      value="jdbc:mysql://localhost:3306/civicsense_db?useSSL=false&amp;serverTimezone=Asia/Kolkata&amp;allowPublicKeyRetrieval=true&amp;createDatabaseIfNotExist=true"/>
+      <property name="javax.persistence.jdbc.user"     value="root"/>
+      <property name="javax.persistence.jdbc.password" value=""/>
+
+      <!-- Hibernate dialect -->
+      <property name="hibernate.dialect"               value="org.hibernate.dialect.MySQL8Dialect"/>
+      <property name="hibernate.hbm2ddl.auto"          value="update"/>
+      <property name="hibernate.show_sql"              value="false"/>
+      <property name="hibernate.format_sql"            value="false"/>
+      <property name="hibernate.use_sql_comments"      value="false"/>
+
+      <!-- C3P0 connection pool -->
+      <property name="hibernate.connection.provider_class" value="org.hibernate.c3p0.internal.C3P0ConnectionProvider"/>
+      <property name="hibernate.c3p0.min_size"         value="2"/>
+      <property name="hibernate.c3p0.max_size"         value="10"/>
+      <property name="hibernate.c3p0.timeout"          value="300"/>
+      <property name="hibernate.c3p0.max_statements"   value="50"/>
+      <property name="hibernate.c3p0.idle_test_period" value="3000"/>
+
+      <!-- Performance -->
+      <property name="hibernate.jdbc.batch_size"       value="20"/>
+      <property name="hibernate.cache.use_second_level_cache" value="false"/>
+    </properties>
+
+  </persistence-unit>
+
+</persistence>

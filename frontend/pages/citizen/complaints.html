@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>My Complaints — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen Account</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">My Complaints</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" id="topbarAvatar" data-toggle="userDrop">U</div>
+    <div class="dropdown-menu" id="userDrop"><div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:.875rem;" id="topbarName">User</div><a href="profile.html" class="dropdown-item">👤 Profile</a><div class="dropdown-divider"></div><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center"><div><h1 class="page-title">My Complaints</h1><p class="page-subtitle">Track all your reported civic issues</p></div><a href="report.html" class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report New</a></div>
+<div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center;">
+  <div class="filter-bar"><button class="chip active" onclick="filterCards('all',this)">All</button><button class="chip" onclick="filterCards('PENDING',this)">⏳ Pending</button><button class="chip" onclick="filterCards('IN_PROGRESS',this)">🔧 In Progress</button><button class="chip" onclick="filterCards('RESOLVED',this)">✅ Resolved</button><button class="chip" onclick="filterCards('REJECTED',this)">❌ Rejected</button></div>
+  <div class="search-wrap" style="margin-left:auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Search..." oninput="searchCards(this.value)"></div>
+</div>
+<div id="cardGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;"></div>
+<div id="emptyState" class="empty-state" style="display:none;"><div class="empty-icon">📋</div><div class="empty-title">No complaints found</div><div class="empty-desc">Try a different filter or <a href="report.html" class="auth-link">report a new issue</a></div></div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});['sidebarName','topbarName'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')})
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active')})
+</script>
+<script>
+const complaints=[
+  {id:'CS-2025-1301',title:'Large pothole on 5th Main Road near HDFC Bank',cat:'Road Damage',catCls:'road',status:'IN_PROGRESS',sCls:'inprogress',priority:'high',loc:'Vidyanagar',date:'18 Jun 2025',desc:'Deep pothole causing bike damage and accidents.'},
+  {id:'CS-2025-1290',title:'Garbage not collected for 3 days near apartment',cat:'Garbage',catCls:'garbage',status:'ASSIGNED',sCls:'assigned',priority:'medium',loc:'Keshwapur',date:'17 Jun 2025',desc:'Overflowing bins causing health hazard.'},
+  {id:'CS-2025-1280',title:'Street light not working near school gate',cat:'Street Light',catCls:'light',status:'PENDING',sCls:'pending',priority:'high',loc:'Saptapur',date:'16 Jun 2025',desc:'Dark street causing safety issues for children.'},
+  {id:'CS-2025-1250',title:'Water leakage from pipeline on main road',cat:'Water Leakage',catCls:'water',status:'RESOLVED',sCls:'resolved',priority:'high',loc:'Saidapur',date:'14 Jun 2025',desc:'Pipeline burst wasting water.'},
+  {id:'CS-2025-1234',title:'Drain blocked near park entrance causing flooding',cat:'Drainage',catCls:'drainage',status:'RESOLVED',sCls:'resolved',priority:'medium',loc:'Gopankoppa',date:'12 Jun 2025',desc:'Storm water drain blocked.'},
+  {id:'CS-2025-1198',title:'Broken footpath tiles near bus stop',cat:'Public Property',catCls:'other',status:'REJECTED',sCls:'rejected',priority:'low',loc:'Navalur',date:'10 Jun 2025',desc:'Tiles creating tripping hazard.'},
+];
+function renderCards(data){
+  const g=document.getElementById('cardGrid');
+  g.innerHTML=data.map(c=>`
+    <a href="complaint-detail.html?id=${c.id}" class="complaint-card" data-status="${c.status}">
+      <div class="complaint-meta"><span style="font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;color:var(--text-muted);">${c.id}</span><span class="badge badge-${c.sCls}" style="margin-left:auto;">${c.status.replace('_',' ')}</span></div>
+      <div class="complaint-title">${c.title}</div>
+      <div class="complaint-desc">${c.desc}</div>
+      <div class="complaint-footer"><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="cat-chip cat-${c.catCls}" style="font-size:.7rem;">${c.cat}</span><span class="priority-badge ${c.priority}" style="font-size:.65rem;">${c.priority.toUpperCase()}</span></div><div class="complaint-loc">📍 ${c.loc} · ${c.date}</div></div>
+    </a>`).join('');
+  document.getElementById('emptyState').style.display=data.length?'none':'';
+}
+renderCards(complaints);
+function filterCards(s,btn){document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCards(s==='all'?complaints:complaints.filter(c=>c.status===s));}
+function searchCards(q){const t=q.toLowerCase();renderCards(complaints.filter(c=>c.title.toLowerCase().includes(t)||c.id.toLowerCase().includes(t)));}
+</script></body></html>
