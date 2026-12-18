@@ -105,6 +105,7 @@ public class UserService {
         return u;
     }
 
+<<<<<<< HEAD
     /** Authenticate employees/admins using their e-mail, selected role and password. */
     public User authenticateStaff(String email, String rawPassword, User.Role expectedRole) {
         String mail = email == null ? "" : email.toLowerCase().trim();
@@ -120,6 +121,8 @@ public class UserService {
         return userDAO.findById(u.getId()).orElse(u);
     }
 
+=======
+>>>>>>> 869f933babd8a9861661ddd65235ff8ddd0a9bea
     /** Generates a fresh code, stores its hash and e-mails it. */
     public void issueOtp(User u, boolean registration) {
         LocalDateTime now = LocalDateTime.now();
@@ -195,15 +198,26 @@ public class UserService {
 
     // ═════════════ Account administration ═════════════
 
+<<<<<<< HEAD
     /** Creates a staff account with a BCrypt-hashed password. */
     public User createStaff(String firstName, String lastName, String email, String mobile, String rawPassword, User.Role role) {
+=======
+    /**
+     * Creates an account for staff (employee / admin / super admin). There is no password: the person signs in
+     * with an e-mailed code, so the e-mail address MUST be real.
+     */
+    public User createStaff(String firstName, String lastName, String email, String mobile, User.Role role) {
+>>>>>>> 869f933babd8a9861661ddd65235ff8ddd0a9bea
         String mail = email == null ? "" : email.toLowerCase().trim();
         if (firstName == null || firstName.trim().isEmpty() || lastName == null || lastName.trim().isEmpty())
             throw new IllegalArgumentException("First name and last name are required.");
         if (!mail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"))
             throw new IllegalArgumentException("Please enter a valid e-mail address.");
+<<<<<<< HEAD
         if (!PasswordUtil.isStrong(rawPassword))
             throw new IllegalArgumentException("Password must be at least 8 characters and include uppercase, lowercase and a number.");
+=======
+>>>>>>> 869f933babd8a9861661ddd65235ff8ddd0a9bea
         String mob = (mobile == null || mobile.trim().isEmpty()) ? null : mobile.trim();
         if (mob != null && !mob.matches("^[6-9]\\d{9}$"))
             throw new IllegalArgumentException("Enter a valid 10-digit Indian mobile number.");
@@ -216,8 +230,13 @@ public class UserService {
         u.setEmail(mail);
         u.setMobile(mob);
         u.setRole(role);
+<<<<<<< HEAD
         u.setPassword(PasswordUtil.hash(rawPassword));
         u.setEmailVerified(true);
+=======
+        u.setPassword(null);
+        u.setEmailVerified(false);   // becomes true the first time the person signs in with the e-mailed code
+>>>>>>> 869f933babd8a9861661ddd65235ff8ddd0a9bea
         u.setStatus(User.AccountStatus.ACTIVE);
         userDAO.save(u);
         logger.info("Account created: " + mail + " as " + role);

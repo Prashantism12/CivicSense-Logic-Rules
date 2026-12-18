@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Settings — CivicSense Admin</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body><aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#FBB040;text-transform:uppercase;">🛡️ Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Overview</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="analytics.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Analytics</a>
+    <p class="nav-section-label">Complaints</p>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7"/></svg>All Complaints</a>
+    <a href="map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3"/></svg>Issue Map</a>
+    <p class="nav-section-label">Management</p>
+    <a href="employees.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Employees</a>
+    <a href="departments.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Departments</a>
+    <a href="citizens.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Citizens</a>
+    <p class="nav-section-label">Reports</p>
+    <a href="leaderboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5L4 18l8-3 8 3"/></svg>Leaderboard</a>
+    <a href="audit.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944"/></svg>Audit Logs</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);" id="sidebarAvatar">A</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Admin</div><div class="sidebar-user-role">Department Admin</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div><div class="dash-main"><header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><span class="current">Settings</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" data-toggle="aUD" id="topbarAvatar" style="background:linear-gradient(135deg,#F59E0B,#D97706);">A</div>
+    <div class="dropdown-menu" id="aUD"><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div class="page-header"><h1 class="page-title">System Settings</h1><p class="page-subtitle">Configure platform behaviour, SLAs, notifications and integrations</p></div>
+<div class="grid" style="grid-template-columns:200px 1fr;gap:24px;">
+  <div class="card" style="padding:8px;height:fit-content;">
+    <button class="settings-nav-item active" onclick="showSec('general',this)">⚙️ General</button>
+    <button class="settings-nav-item" onclick="showSec('sla',this)">⏱️ SLA Rules</button>
+    <button class="settings-nav-item" onclick="showSec('notifications',this)">🔔 Notifications</button>
+    <button class="settings-nav-item" onclick="showSec('escalation',this)">🚨 Escalation</button>
+    <button class="settings-nav-item" onclick="showSec('security',this)">🔒 Security</button>
+    <button class="settings-nav-item" onclick="showSec('integrations',this)">🔌 Integrations</button>
+  </div>
+  <div>
+    <div id="sec-general" class="card"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">General Settings</h3></div>
+      <div class="card-body">
+        <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Platform Name</label><input type="text" class="form-control" value="CivicSense — Hubballi-Dharwad Smart City"></div>
+        <div class="form-group" style="margin-bottom:14px;"><label class="form-label">City / Municipality</label><input type="text" class="form-control" value="Hubballi-Dharwad Municipal Corporation (HDMC)"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+          <div class="form-group"><label class="form-label">Timezone</label><select class="form-control"><option selected>Asia/Kolkata (IST +5:30)</option></select></div>
+          <div class="form-group"><label class="form-label">Default Language</label><select class="form-control"><option>English</option><option>ಕನ್ನಡ</option></select></div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Support Email</label><input type="email" class="form-control" value="support@civicsense.in"></div>
+        <div class="form-group" style="margin-bottom:18px;"><label class="form-label">Helpline Number</label><input type="text" class="form-control" value="1800-CIVIC-HDMC"></div>
+        <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="CS.Toast.success('Saved','General settings saved.')">Save General Settings</button></div>
+      </div>
+    </div>
+    <div id="sec-sla" class="card" style="display:none;"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">SLA Configuration</h3></div>
+      <div class="card-body">
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">SLA hours = max time to resolve after assignment.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;" id="slaList"></div>
+        <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="CS.Toast.success('Saved','SLA configuration saved.')">Save SLA Config</button></div>
+      </div>
+    </div>
+    <div id="sec-notifications" class="card" style="display:none;"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Notification Settings</h3></div>
+      <div class="card-body">
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:18px;">
+          <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h4 style="font-size:.875rem;font-weight:700;">📧 Email (SMTP)</h4><button class="toggle-sw on" onclick="this.classList.toggle('on')"></button></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div class="form-group"><label class="form-label">SMTP Host</label><input class="form-control" value="smtp.sendgrid.net"></div><div class="form-group"><label class="form-label">From Email</label><input class="form-control" value="noreply@civicsense.in"></div></div>
+          </div>
+          <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h4 style="font-size:.875rem;font-weight:700;">📱 SMS (Twilio)</h4><button class="toggle-sw" onclick="this.classList.toggle('on')"></button></div>
+            <div class="form-group"><label class="form-label">Account SID</label><input type="password" class="form-control" placeholder="ACxxxxxxxxxxxxx"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;"><button class="btn btn-ghost" onclick="CS.Toast.info('Test','Test notification sent.')">Test</button><button class="btn btn-primary" onclick="CS.Toast.success('Saved','Notification settings saved.')">Save Settings</button></div>
+      </div>
+    </div>
+    <div id="sec-escalation" class="card" style="display:none;"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Escalation Rules</h3></div>
+      <div class="card-body">
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:var(--radius-lg);"><div style="font-size:1.3rem;">⚠️</div><div style="flex:1;"><div style="font-size:.85rem;font-weight:700;">Level 1 — Department Head</div><div style="font-size:.75rem;color:var(--text-muted);">Escalate if unresolved after</div></div><input type="number" value="3" min="1" style="width:60px;padding:6px;border:1.5px solid var(--border);border-radius:var(--radius-md);text-align:center;"><span style="font-size:.8rem;color:var(--text-muted);">days</span></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--danger-100);border:1px solid #FECACA;border-radius:var(--radius-lg);"><div style="font-size:1.3rem;">🔴</div><div style="flex:1;"><div style="font-size:.85rem;font-weight:700;">Level 2 — City Administrator</div><div style="font-size:.75rem;color:var(--text-muted);">Still unresolved after</div></div><input type="number" value="7" min="1" style="width:60px;padding:6px;border:1.5px solid var(--border);border-radius:var(--radius-md);text-align:center;"><span style="font-size:.8rem;color:var(--text-muted);">days</span></div>
+          <div style="display:flex;align-items:center;gap:14px;padding:14px;background:#FEE2E2;border:1px solid #FECACA;border-radius:var(--radius-lg);"><div style="font-size:1.3rem;">🚨</div><div style="flex:1;"><div style="font-size:.85rem;font-weight:700;">Level 3 — Super Admin</div><div style="font-size:.75rem;color:var(--text-muted);">Maximum escalation after</div></div><input type="number" value="15" min="1" style="width:60px;padding:6px;border:1.5px solid var(--border);border-radius:var(--radius-md);text-align:center;"><span style="font-size:.8rem;color:var(--text-muted);">days</span></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;"><button class="btn btn-ghost" onclick="CS.Toast.info('Running','Escalation check started...');setTimeout(()=>CS.Toast.success('Done','3 complaints escalated.'),2000)">▶ Run Now</button><button class="btn btn-primary" onclick="CS.Toast.success('Saved','Escalation rules saved.')">Save Rules</button></div>
+      </div>
+    </div>
+    <div id="sec-security" class="card" style="display:none;"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Security Settings</h3></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+          <div class="form-group"><label class="form-label">Max Failed Login Attempts</label><input type="number" class="form-control" value="5"></div>
+          <div class="form-group"><label class="form-label">Account Lockout (minutes)</label><input type="number" class="form-control" value="30"></div>
+          <div class="form-group"><label class="form-label">OTP Expiry (minutes)</label><input type="number" class="form-control" value="10"></div>
+          <div class="form-group"><label class="form-label">Session Timeout (minutes)</label><input type="number" class="form-control" value="30"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="CS.Toast.success('Saved','Security settings saved.')">Save Settings</button></div>
+      </div>
+    </div>
+    <div id="sec-integrations" class="card" style="display:none;"><div class="card-header"><h3 style="font-size:1rem;font-weight:700;">API Integrations</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);"><div style="font-size:.875rem;font-weight:700;margin-bottom:8px;">🗺️ OpenStreetMap / Leaflet</div><div class="alert alert-success" style="margin:0;padding:8px 12px;font-size:.82rem;"><span>✅</span><span>Configured — No API key required</span></div></div>
+        <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);"><div style="font-size:.875rem;font-weight:700;margin-bottom:10px;">🔑 Google OAuth 2.0</div><div class="form-group"><label class="form-label">Client ID</label><input type="text" class="form-control" placeholder="xxxx.apps.googleusercontent.com"></div></div>
+        <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="CS.Toast.success('Saved','Integration settings saved.')">Save Settings</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('ADMIN');
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+const slaData=[{icon:'🚧',cat:'Road Damage',hours:72},{icon:'🗑️',cat:'Garbage',hours:24},{icon:'💡',cat:'Street Light',hours:48},{icon:'💧',cat:'Water Leakage',hours:24},{icon:'🚰',cat:'Drainage',hours:48},{icon:'🧹',cat:'Sanitation',hours:24},{icon:'🏗️',cat:'Public Property',hours:120},{icon:'📋',cat:'Others',hours:72}];
+document.getElementById('slaList').innerHTML=slaData.map(s=>`<div style="display:flex;align-items:center;gap:14px;padding:10px 12px;background:var(--bg-hover);border-radius:var(--radius-md);"><span style="font-size:1.1rem;">${s.icon}</span><div style="flex:1;font-size:.875rem;font-weight:600;">${s.cat}</div><input type="number" value="${s.hours}" min="1" style="width:72px;padding:6px 10px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:.875rem;text-align:center;"><span style="font-size:.78rem;color:var(--text-muted);">hours</span></div>`).join('');
+function showSec(id,btn){
+  document.querySelectorAll('[id^="sec-"]').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.settings-nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).style.display='';
+  btn.classList.add('active');
+}
+</script></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Officer Dashboard — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg><span class="sidebar-brand">Civic<span>Sense</span></span></div>
+  <div style="padding:6px 12px;margin-bottom:4px;"><div style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:5px 11px;font-size:.7rem;font-weight:700;color:#6EE7B7;text-transform:uppercase;">🔧 Field Officer</div></div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="tasks.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2"/><rect x="7" y="3" width="10" height="4" rx="1"/></svg>My Tasks <span class="link-badge">4</span></a>
+    <a href="../public/map.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618z"/></svg>Live Map</a>
+  </nav>
+  <div class="sidebar-footer"><div class="sidebar-user"><div class="s-avatar" style="background:linear-gradient(135deg,#10B981,#059669);" id="sidebarAvatar">E</div><div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Officer</div><div class="sidebar-user-role">Field Officer</div></div><button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+</aside><div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Officer Dashboard</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="user-avatar" id="topbarAvatar">E</div>
+  </header>
+<div class="dash-content">
+<div class="page-header flex justify-between items-center">
+  <div><h1 class="page-title">Good morning, Officer 👷</h1><p class="page-subtitle">Your tasks for today — <span id="todayDate"></span></p></div>
+  <a href="tasks.html" class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2"/><rect x="7" y="3" width="10" height="4" rx="1"/></svg>View All Tasks</a>
+</div>
+<div class="grid g-cols-4 g-gap-4" style="margin-bottom:24px;">
+  <div class="stat-card blue anim-up"><div class="stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2"/></svg></div><div class="stat-value" data-count="4">0</div><div class="stat-label">Active Tasks</div></div>
+  <div class="stat-card green anim-up anim-up-1"><div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="stat-value" data-count="47">0</div><div class="stat-label">Total Resolved</div><div class="stat-change up">This month</div></div>
+  <div class="stat-card amber anim-up anim-up-2"><div class="stat-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-value">2.8h</div><div class="stat-label">Avg Resolution</div></div>
+  <div class="stat-card anim-up anim-up-3"><div class="stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915"/></svg></div><div class="stat-value">4.9★</div><div class="stat-label">Citizen Rating</div></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 320px;gap:22px;margin-bottom:22px;">
+  <div class="card">
+    <div class="card-header flex justify-between items-center"><h3 style="font-size:1rem;font-weight:700;">⚡ Priority Tasks</h3><a href="tasks.html" class="btn btn-ghost btn-sm">View All</a></div>
+    <div id="priorityTasks" style="padding:0;"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">📊 Monthly Performance</h3></div>
+    <div class="card-body"><canvas id="perfChart" height="200"></canvas></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">🗺️ Task Locations</h3></div>
+  <div id="empMap" style="height:280px;"></div>
+</div>
+</div></div>
+<div class="toast-container"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('EMPLOYEE');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||'Officer';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});const sn=document.getElementById('sidebarName');if(sn)sn.textContent=n;}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open');});
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active');});
+</script>
+<script>
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+const tasks=[
+  {id:'CS-2025-1312',title:'Sewage overflow near school',priority:'emergency',loc:'Keshwapur, Block 7',sla:'1h 20m',lat:12.9352,lng:77.6245},
+  {id:'CS-2025-1301',title:'Large pothole on 5th Main',priority:'high',loc:'Vidyanagar',sla:'5h 42m',lat:15.41,lng:77.6412},
+  {id:'CS-2025-1290',title:'Garbage overflow near park',priority:'medium',loc:'Saidapur',sla:'18h',lat:12.9082,lng:77.6476},
+  {id:'CS-2025-1280',title:'Street light not working near school',priority:'high',loc:'Gopankoppa',sla:'6h',lat:12.9120,lng:77.6310},
+];
+document.getElementById('priorityTasks').innerHTML=tasks.map(t=>`
+  <a href="task-detail.html?id=${t.id}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);text-decoration:none;color:inherit;transition:var(--transition-fast);" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background=''">
+    <div style="flex:1;"><div style="display:flex;gap:8px;align-items:center;margin-bottom:3px;"><span style="font-size:.72rem;font-weight:700;color:var(--text-muted);">${t.id}</span><span class="priority-badge ${t.priority}" style="font-size:.62rem;">${t.priority.toUpperCase()}</span></div><div style="font-size:.875rem;font-weight:600;">${t.title}</div><div style="font-size:.72rem;color:var(--text-muted);">📍 ${t.loc}</div></div>
+    <div style="text-align:right;flex-shrink:0;"><div style="font-size:.72rem;color:${t.priority==='emergency'?'var(--danger-500)':'var(--amber-500)'};font-weight:700;">SLA: ${t.sla}</div><div class="btn btn-primary btn-xs" style="margin-top:4px;">Open →</div></div>
+  </a>`).join('');
+const f={family:'Inter',size:11};
+new Chart(document.getElementById('perfChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Resolved',data:[28,32,30,38,35,47],backgroundColor:'rgba(16,185,129,.75)',borderRadius:5},{label:'Assigned',data:[30,34,32,40,38,52],backgroundColor:'rgba(59,130,246,.4)',borderRadius:5}]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:f,boxWidth:10}}},scales:{x:{grid:{display:false},ticks:{font:f}},y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:f}}}}});
+window.addEventListener('load',()=>{
+  const map=L.map('empMap').setView([15.41,77.6412],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(map);
+  tasks.forEach(t=>{
+    const icon=L.divIcon({html:`<div style="width:22px;height:22px;background:${t.priority==='emergency'?'#991B1B':t.priority==='high'?'#EF4444':'#F59E0B'};border-radius:50%;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:white;font-weight:700;">!</div>`,iconSize:[22,22],iconAnchor:[11,11],className:''});
+    L.marker([t.lat,t.lng],{icon}).addTo(map).bindPopup(`<b>${t.id}</b><br>${t.title}<br><a href="task-detail.html?id=${t.id}">Open Task →</a>`);
+  });
+});
+</script></body></html>

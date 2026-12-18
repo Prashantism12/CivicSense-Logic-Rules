@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Complaint Detail — CivicSense</title><link rel="stylesheet" href="../../static/css/civicsense.css"><link rel="stylesheet" href="../../static/css/dashboard.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="icon" href="../../static/images/logo.svg"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="rgba(255,255,255,0.1)"/><path d="M20 8L28 14V22C28 26.42 24.5 30.5 20 32C15.5 30.5 12 26.42 12 22V14L20 8Z" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="21" r="3" fill="#F59E0B"/></svg>
+    <span class="sidebar-brand">Civic<span>Sense</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</a>
+    <a href="report.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Report Issue</a>
+    <a href="complaints.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>My Complaints</a>
+    <a href="notifications.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Notifications <span class="link-badge" style="background:var(--danger-500);">5</span></a>
+    <a href="profile.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Profile</a>
+    <a href="settings.html" class="sidebar-link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div style="flex:1;min-width:0;"><div class="sidebar-user-name" id="sidebarName">Citizen</div><div class="sidebar-user-role">Citizen Account</div></div>
+      <button onclick="CS.Auth.logout()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;padding:4px;" title="Logout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="dash-main">
+<header class="dash-topbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <nav class="breadcrumb flex-1"><a href="../../index.html">Home</a><span class="sep">›</span><span class="current">Complaint Detail</span></nav>
+    <button class="theme-btn" data-theme-toggle><span aria-hidden="true">&#127769;</span></button>
+    <div class="dropdown"><div class="user-avatar" id="topbarAvatar" data-toggle="userDrop">U</div>
+    <div class="dropdown-menu" id="userDrop"><div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:.875rem;" id="topbarName">User</div><a href="profile.html" class="dropdown-item">👤 Profile</a><div class="dropdown-divider"></div><div class="dropdown-item danger" onclick="CS.Auth.logout()">🚪 Sign Out</div></div></div>
+  </header>
+<div class="dash-content">
+<div id="detailContent">
+<div class="page-header flex justify-between items-center">
+  <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span id="detailId" style="font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:700;color:var(--blue-600);">CS-2025-1301</span><span id="detailStatus" class="badge badge-inprogress">IN PROGRESS</span><span id="detailPriority" class="priority-badge high">HIGH</span></div><h1 class="page-title" id="detailTitle" style="font-size:1.3rem;">Large pothole on 5th Main Road</h1><div style="font-size:.82rem;color:var(--text-muted);">📍 <span id="detailLoc">Vidyanagar, Ward 76</span></div></div>
+  <div style="display:flex;gap:10px;"><button class="btn btn-ghost btn-sm" onclick="shareComplaint()">🔗 Share</button><button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Print</button></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 320px;gap:22px;">
+<div style="display:flex;flex-direction:column;gap:18px;">
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Issue Details</h3></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;">Category</div><span id="detailCat" class="cat-chip cat-road">Road Damage</span></div>
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;">Department</div><div style="font-size:.875rem;" id="detailDept">Roads Dept (HDMC)</div></div>
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;">Filed On</div><div style="font-size:.875rem;" id="detailDate">18 Jun 2025</div></div>
+        <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:3px;">Supporters</div><div style="font-size:.875rem;">👥 <span id="detailSupport">3</span> citizens</div></div>
+      </div>
+      <div style="margin-bottom:12px;"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Description</div><p id="detailDesc" style="font-size:.875rem;color:var(--text-secondary);line-height:1.7;">Large pothole approximately 2 feet wide and 6 inches deep on 5th Main Road near HDFC Bank. Multiple bikes have been damaged. Very dangerous especially at night.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Evidence Photos</h3></div>
+    <div class="card-body"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" id="photosGrid">
+      <div style="aspect-ratio:4/3;background:linear-gradient(135deg,#1E3A5F,#2D5A8E);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2.5rem;cursor:pointer;" onclick="CS.Toast.info('Lightbox','Image viewer')">🚧</div>
+      <div style="aspect-ratio:4/3;background:linear-gradient(135deg,#2D1B1B,#5A2020);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2.5rem;cursor:pointer;">📍</div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3 style="font-size:1rem;font-weight:700;">Location</h3></div>
+    <div id="detailMap" style="height:220px;border-radius:0 0 var(--radius-xl) var(--radius-xl);"></div>
+  </div>
+  <div id="feedbackSection" class="card" style="display:none;">
+    <div class="card-header" style="background:var(--success-100);"><h3 style="font-size:1rem;font-weight:700;color:var(--success-700);">✅ Verify Resolution</h3></div>
+    <div class="card-body">
+      <p style="font-size:.875rem;color:var(--text-secondary);margin-bottom:14px;">The officer has submitted a resolution. Please review the after-fix photo and confirm if the issue is fully resolved.</p>
+      <div style="margin-bottom:14px;"><div style="font-size:.8rem;font-weight:600;margin-bottom:8px;">Rate the resolution quality:</div><div class="rating" id="starRating">
+        <button class="star" data-v="1" onclick="setRating(1)">★</button><button class="star" data-v="2" onclick="setRating(2)">★</button><button class="star" data-v="3" onclick="setRating(3)">★</button><button class="star" data-v="4" onclick="setRating(4)">★</button><button class="star" data-v="5" onclick="setRating(5)">★</button>
+      </div></div>
+      <div class="form-group"><label class="form-label">Feedback (optional)</label><textarea class="form-control" id="feedbackText" rows="3" placeholder="How well was the issue fixed? Any remaining concerns?"></textarea></div>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button class="btn btn-success w-full" style="justify-content:center;" onclick="verifyResolved(true)">✅ Issue Resolved</button>
+        <button class="btn btn-danger w-full" style="justify-content:center;" onclick="verifyResolved(false)">❌ Not Fixed Yet</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;">
+  <div class="card">
+    <div class="card-header"><h4 style="font-size:.875rem;font-weight:700;">Status Timeline</h4></div>
+    <div class="card-body" style="padding:16px;">
+      <div class="timeline" id="statusTimeline">
+        <div class="tl-item done"><div class="tl-dot">✓</div><div><div class="tl-title">Submitted</div><div class="tl-time">18 Jun, 10:30 AM</div></div></div>
+        <div class="tl-item done"><div class="tl-dot">✓</div><div><div class="tl-title">Verified by Admin</div><div class="tl-time">18 Jun, 12:00 PM</div></div></div>
+        <div class="tl-item done"><div class="tl-dot">✓</div><div><div class="tl-title">Assigned to Officer</div><div class="tl-time">18 Jun, 12:15 PM · Suresh Reddy</div></div></div>
+        <div class="tl-item active"><div class="tl-dot">●</div><div><div class="tl-title">In Progress</div><div class="tl-time">Work started 19 Jun</div><div class="tl-desc">Materials procured. Filling in progress.</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-title" style="color:var(--text-muted);">Resolution</div><div class="tl-time" style="color:var(--text-muted);">Pending</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h4 style="font-size:.875rem;font-weight:700;">Actions</h4></div>
+    <div class="card-body" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary w-full" style="justify-content:center;" onclick="supportComplaint()">👍 Support This Issue</button>
+      <button class="btn btn-ghost w-full" style="justify-content:center;" onclick="shareComplaint()">🔗 Share Link</button>
+      <button class="btn btn-ghost w-full" style="justify-content:center;" onclick="callHelpline()">📞 Contact Helpline</button>
+    </div>
+  </div>
+  <div class="card" style="background:var(--civic-blue-50,#EFF6FF);border-color:var(--blue-200);">
+    <div class="card-body" style="padding:14px;"><div style="font-size:.78rem;font-weight:700;color:var(--blue-600);margin-bottom:4px;">SLA Deadline</div><div style="font-size:1rem;font-weight:800;color:var(--blue-800);" id="slaDisplay">21 Jun 2025</div><div style="font-size:.72rem;color:var(--text-muted);">72h SLA — Roads Department</div></div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="toast-container"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../static/js/app.js"></script>
+<script>
+CS.Auth.requireAuth('CITIZEN');
+const _u=CS.Auth.getUser();
+if(_u){const n=_u.name||(_u.firstName+' '+_u.lastName)||'User';['sidebarAvatar','topbarAvatar'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n[0].toUpperCase()});['sidebarName','topbarName'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open')}
+document.getElementById('sidebarOverlay')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarOverlay').classList.remove('open')})
+const _p=window.location.pathname.split('/').pop();document.querySelectorAll('.sidebar-link').forEach(a=>{if(a.getAttribute('href')===_p)a.classList.add('active')})
+</script>
+<script>
+let userRating=0;
+window.addEventListener('load',()=>{
+  const map=L.map('detailMap').setView([15.41,77.6412],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(map);
+  const icon=L.divIcon({html:'<div style="width:22px;height:22px;background:#EF4444;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;">🚧</div>',iconSize:[22,22],iconAnchor:[11,11],className:''});
+  L.marker([15.41,77.6412],{icon}).addTo(map).bindPopup('Issue Location').openPopup();
+  // Show feedback section if status=RESOLVED (demo)
+  const params=new URLSearchParams(location.search);
+  if(params.get('verify')) document.getElementById('feedbackSection').style.display='';
+});
+function setRating(v){userRating=v;document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('on',i<v));}
+function verifyResolved(ok){CS.Toast.success(ok?'Verified! 🎉':'Reopened',ok?'Issue confirmed resolved. +5 civic points added!':'Complaint reopened. Admin notified.');setTimeout(()=>window.location.href='complaints.html',2000);}
+function supportComplaint(){CS.Toast.success('Supported!','You supported this complaint. +2 civic points!');}
+function shareComplaint(){const url=window.location.href;navigator.clipboard?.writeText(url);CS.Toast.success('Link Copied','Share link copied to clipboard!');}
+function callHelpline(){window.location.href='tel:+918001234567';}
+</script></body></html>
